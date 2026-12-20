@@ -1,0 +1,26 @@
+{
+  "name": "Grimsby Sales Coach",
+  "short_name": "Grimsby Sales Coach",
+  "description": "Coaching for the D. M. Keith Grimsby sales team.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a2e4a",
+  "theme_color": "#1a2e4a",
+  "lang": "en-ZA",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

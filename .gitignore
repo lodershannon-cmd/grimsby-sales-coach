@@ -1,0 +1,22 @@
+node_modules
+.next
+dist
+build
+.env
+.env.local
+.env.production
+.env.development.local
+.env.local.bak*
+.env*.bak*
+.env.*.local
+.DS_Store
+
+# Feedback capture (private prototype only — append-only JSONL)
+feedback.jsonl
+.vercel
+
+# OS / FUSE / editor cruft
+.fuse_hidden*
+*.swp
+*.swo
+*~
