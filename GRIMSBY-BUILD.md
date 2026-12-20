@@ -19,6 +19,11 @@
 4. Onboarding offers the five Grimsby brands, with English only.
 5. New "GSC" app icons in place of the old ones.
 
+## Done (20 December 2026): layer 4 — 2027 pay plan
+1. The group 2027 Sales Executive Bonus Plan (volume, finance, products, the £30 used 48-hour bonus, Tartan Elite Club, the 144 minimum standard and every deduction) added to the knowledge pack, so the coach can show salespeople how the Grimsby standards pay them.
+2. New rule in every answer: the contact-after-delivery (CAD) call within 24 hours, tagged in Wildix, or the deal's commission is lost; APEX / Consumer Duty fully completed or the deal's commission is lost.
+3. Nobody's personal pay plan was opened or used. A test checks that no salesperson's name appears in the pay plan content.
+
 ## Not yet done
 1. Rulings from Shannon: overnight lead deadline and loss approval route. The coach currently says "ask your sales manager".
 2. New workflows: part-exchange appraisal coach, Auto Trader attention grabber and description checker.

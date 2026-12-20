@@ -9,7 +9,8 @@
  * Deliberately left OUT of this pack:
  *  - Site profit and loss figures (briefing section 4). Managers only.
  *  - Individual staff results and private notes about staff.
- *  - Sales manager pay gateways and manufacturer dealer incentives.
+ *  - Sales manager pay gateways, manufacturer dealer incentives and anyone's
+ *    personal pay plan. The group Sales Executive bonus plan IS included.
  *
  * Rules still waiting for Shannon's ruling are written as "ask your sales
  * manager" so the coach never teaches a rule that has not been decided:
@@ -122,7 +123,7 @@ Enquiries are not graded hot, medium or cold at Grimsby.`,
 6. Walk the customer to the Transaction Manager and introduce them by name before they leave.
 7. Phone and online deals are passed to the Transaction Manager the same day.
 8. The handover, and every product sold or declined, is recorded in DealerWeb and the deal log the same day.
-Products: Diamondbrite, GAP, cosmetic repair, tyre and alloy cover.
+Products: Diamondbrite, GAP, cosmetic repair, tyre and alloy cover. Never give a product away free or discount it to close a deal: free counts as nothing on the pay plan and discounted paint protection counts as half. Any concession is the sales manager's decision.
 Only Transaction Managers and sales managers submit finance proposals. A salesperson never submits finance. If the Transaction Manager is busy or off, the customer waits or the sales manager sees them.
 Skoda: the Transaction Manager sets up the customer's Skoda ID and activates Connected Car at handover. Honda and BYD: Brand Connect (D-Link) is activated on every car.
 Motability: Motability cars are handled separately and must be taxed as Motability. Ask your sales manager or Transaction Manager for the Motability process.
@@ -198,6 +199,35 @@ THE SALESPERSON'S RULES
 - Policy documents must reach the customer. If a customer asks for them, tell the Transaction Manager the same day.
 COMPLAINTS ABOUT FINANCE OR PRODUCTS
 Complaints that touch finance or insurance products are regulated. They are logged and handled through ITC Compliance. The Dealer Principal writes the response on ITC's template and ITC approves it before it is sent. The customer has the right to go to the Financial Ombudsman Service. Never try to settle one of these yourself, and never tell a customer what the outcome will be. Log it the same day and pass it to the Dealer Principal.`,
+  },
+  {
+    id: 'grimsby-pay-plan-2027',
+    title: 'The 2027 Sales Executive Bonus Plan (D. M. Keith group plan)',
+    keywords: [
+      'commission', 'pay', 'pay plan', 'bonus', 'earn', 'earnings', 'salary', 'tartan',
+      'elite', 'volume', 'rate', 'quarter', 'target', 'minimum', '144', 'penetration',
+      'products per sale', 'deduction', 'apex', 'consumer duty', 'cad', 'contact after delivery',
+      'unable to admin', 'cancelled', 'cancellation', 'fleet referral', 'service plan', 'edynamix',
+      'paint protection', 'free', 'give away', 'throw in', 'discount the product', 'diamondbrite',
+    ],
+    excerpt: `HOW YOU ARE PAID IN 2027 (GROUP SALES EXECUTIVE PLAN — ALWAYS CHECK YOUR OWN SIGNED PAY PLAN; PLANS CAN CHANGE WITH 30 DAYS' NOTICE)
+Basic salary: £25,000 with a company car (£27,000 without). Hit the Tartan Elite Club quarterly target (Q1 56, Q2 55, Q3 59, Q4 50 cars) and you are paid £32,000 (£34,000 without a car) for the next quarter. Deliver 220 cars in a calendar year and it is guaranteed for the following year.
+Commission is paid per delivered car, on the rate you reach for the quarter, back to car one:
+- VOLUME (retail new and used, and Motability): under 36 cars in a quarter pays £0. 36 to 41 pays £10 a car, 42 to 47 pays £40, 48 to 54 pays £50, 55 or more pays £60 (£60 starts at 50 in Q4). Going from 13 to 14 cars a month is worth about £5,790 a year.
+- FINANCE (every used retail car, based on your used finance penetration through the Company): under 30% £0, 30% £10, 35% £15, 40% £25, 45% £30, 50% or more £35 a car.
+- PRODUCTS (retail and Motability, based on products per sale): under 0.75 £0, 0.75 £10, 1.00 £15, 1.25 £25, 1.50 or more £30 a car. Qualifying products: GAP or Asset Protection, Cosmetic Repair, Alloy Wheel and Tyre Insurance, Paint Protection. Insurance products only count at full retail price. Discounted Paint Protection counts as half. A free product counts as nothing. Cancelled products are removed.
+- 48-HOUR BONUS: £30 for every used car handed over within 48 hours of the order, measured in DealerWeb.
+- Also: quote a service plan on every retail deal (paid as calculated by eDynamix); fleet referrals £10, £20 or £30.
+WHAT LOSES YOU COMMISSION
+- APEX / Consumer Duty not suitably, fully or accurately completed: 100% of the commission on that deal is lost.
+- No contact-after-delivery (CAD) call within 24 hours, tagged in Wildix: no commission on that deal.
+- A valid customer complaint attributable to you: £250 deduction.
+- Any car still "unable to admin" when commissions are published (normally the 9th): £100 deduction.
+- Finance or an insurance product cancelled or settled early within three months: commission reclaimed.
+- Failed documentation audit: commission held, and lost if not fixed by the next month end.
+- FCA, Consumer Duty or brand training out of date: no commission until it is done.
+THE MINIMUM STANDARD: 144 delivered cars a year (12 a month). Under 36 cars over any rolling three months, or a balanced scorecard under 75 points, starts the coaching process.
+WHY THE GRIMSBY STANDARDS PAY YOU: a fully stacked deal and every customer seeing the Transaction Manager drive your product and finance rates; 48-hour used delivery pays £30 a car; tagging your CAD call protects the whole deal's commission; never giving a product away free, because free counts as nothing.`,
   },
   {
     id: 'grimsby-brands',

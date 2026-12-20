@@ -22,6 +22,9 @@ const cases: Array<[string, string]> = [
   ['customer wants to reserve the used car, is it secured', 'grimsby-used-selling'],
   ['customer asked how many years the tyre and alloy cover lasts', 'grimsby-itc-finance-insurance'],
   ['customer complaint about GAP insurance paperwork', 'grimsby-itc-finance-insurance'],
+  ['how is my commission worked out this quarter', 'grimsby-pay-plan-2027'],
+  ['can I give the paint protection free to close the deal', 'grimsby-pay-plan-2027'],
+  ['what happens if I miss the CAD call', 'grimsby-pay-plan-2027'],
   ['customer asked for 0% APR in a text message', 'grimsby-deal-products'],
   ['lead not answering, what do I put in the note', 'grimsby-leads'],
   ['customer wants to reject the car and get a refund', 'grimsby-complaints-compliance'],
@@ -37,6 +40,8 @@ check('main prompt carries the Grimsby context', SYSTEM_PROMPT.includes(GRIMSBY_
 check('no UK GDPR guide retrieved', !/UK GDPR STAFF GUIDE/.test(allText))
 check('no rand amounts', !/\bR\d{3,}/.test(SYSTEM_PROMPT))
 check('no site loss figures', !/369,566|£872,000|103,608/.test(allText))
+const payDoc = retrieveKnowledge('commission pay plan').map((d) => d.excerpt).join(' ')
+check('pay plan holds no personal names', !/William Green|Jamie Mapley|Lewis Tuck|Adele Pascoe|Owen Dawson|Christopher Wood|Mitchell McMillan|Ebony|James Bryan/.test(payDoc))
 
 console.log(failed ? `\n  ${failed} failed` : '\n  all passed')
 if (failed) process.exit(1)
