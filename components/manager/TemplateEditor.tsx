@@ -16,7 +16,7 @@ const SUGGESTED_CATEGORIES = [
   'Follow-up',
   'Objection',
   'Complaint',
-  'Trade-in',
+  'Part-exchange',
   'Finance',
   'Delivery',
   'Handover',

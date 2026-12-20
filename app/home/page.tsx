@@ -28,8 +28,7 @@ import {
   ShieldQuestion,
   PenLine,
   GraduationCap,
-  Lightbulb,
-} from 'lucide-react'
+  Lightbulb, PhoneCall, HelpCircle } from 'lucide-react'
 import QuickActionCard from '@/components/QuickActionCard'
 import Header from '@/components/Header'
 import HomeRecentCoaching from '@/components/HomeRecentCoaching'
@@ -53,6 +52,20 @@ function SectionSkeleton({ rows = 2 }: { rows?: number }) {
 
 const QUICK_ACTIONS = [
   {
+    href: '/scripts',
+    icon: PhoneCall,
+    title: 'Call scripts',
+    subtitle: 'K.I.T, renewals, prospecting and after-delivery calls.',
+    badge: 'new' as const,
+  },
+  {
+    href: '/help',
+    icon: HelpCircle,
+    title: 'Help: which system for what',
+    subtitle: 'Logging calls, securing a car, getting access.',
+    badge: 'new' as const,
+  },
+  {
     href: '/objection',
     icon: MessageSquareWarning,
     title: 'Handle an objection',
@@ -68,7 +81,7 @@ const QUICK_ACTIONS = [
     href: '/follow-up',
     icon: Send,
     title: 'Write a follow-up',
-    subtitle: 'Professional WhatsApp or SMS wording.',
+    subtitle: 'Professional text or email wording.',
   },
   {
     href: '/sales-process?stage=test_drive',
@@ -80,7 +93,7 @@ const QUICK_ACTIONS = [
     href: '/coach?category=finance_question',
     icon: Banknote,
     title: 'Explain finance basics safely',
-    subtitle: 'What to say, what to route to F&I.',
+    subtitle: 'What to say, what to route to the Transaction Manager.',
     badge: 'manager' as const,
   },
   {

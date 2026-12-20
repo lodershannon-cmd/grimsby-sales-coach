@@ -272,7 +272,7 @@ export default function ObjectionForm() {
           onChange={(e) => setNotes(e.target.value)}
           rows={2}
           maxLength={1200}
-          placeholder="Trade-in is involved. Customer mentioned a competitor written quote. Sales manager not on the floor today."
+          placeholder="Part-exchange is involved. Customer mentioned a competitor written quote. Sales manager not on the floor today."
           className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent leading-relaxed"
         />
       </section>

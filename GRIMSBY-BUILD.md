@@ -33,3 +33,18 @@
 6. Hosting decision: new Supabase and Vercel projects, and the engine provider, agreed with group IT.
 7. Group IT or Martin Nield sign-off before any salesperson uses it.
 8. Older prompt examples still use generic wording in places; a line-by-line review of each workflow prompt is still to do.
+
+## Layer 5 — call scripts and help pages (20 December 2026)
+
+- `lib/content/settings.ts`: one place for the numbers that may change. The contact-after-delivery call is set to 24 hours (the 2027 pay plan); the 2020 K.I.T policy appears to say 48. Change `CAD_CALL_HOURS` and every page and the coach follow.
+- `lib/content/scripts.ts`: four call scripts — K.I.T, finance renewal, prospecting, contact-after-delivery. Each has: before you dial, the words to say, what to listen for, answers to what customers say, no-answer routine, how to log it, and the nevers.
+- `lib/content/systems.ts`: which system is used for what (18 systems), who uses it, how to get access, and six how-tos. Systems not yet confirmed for Grimsby are marked on the page. No logins or passwords are stored.
+- Pages: `/scripts`, `/scripts/kit`, `/scripts/renewal`, `/scripts/prospecting`, `/scripts/cad`, `/help`. Linked from the header and the home screen; signed-in staff only.
+- `lib/knowledge/grimsbyTools.ts`: the coach's knowledge is generated from the same data, so the coach and the pages never disagree.
+- Screen wording cleaned: trade-in → part-exchange, F&I → Transaction Manager, WhatsApp → text.
+
+### Still to confirm with Shannon
+- Contact-after-delivery: 24 or 48 hours (set to 24).
+- Overnight lead deadline; lost sale approval route.
+- Wildix, eVA, Velocity, APEX, BYD, Honda and Zoho access routes.
+- The Get the Edge words and phrases, the K.I.T policy as a PDF, any APEX or ITC checklist.

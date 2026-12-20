@@ -49,7 +49,7 @@ export default async function ManagerRulesPage() {
           <p className="text-sm text-gray-600 mt-2 leading-relaxed">
             Rules you write here are quietly added to every coaching response
             for your team — so the coach respects how your dealership actually
-            handles trade-ins, competitor quotes, finance, delivery promises
+            handles part-exchanges, competitor quotes, finance, delivery promises
             and the rest. Hard safety rules (no commercial promises, no fault
             admissions) always win.
           </p>
@@ -71,7 +71,7 @@ export default async function ManagerRulesPage() {
                 Rules you add will appear here.
               </p>
               <p className="text-xs text-gray-400 mt-1">
-                Examples: how your dealership handles trade-in valuations,
+                Examples: how your dealership handles part-exchange valuations,
                 competitor quotes, delivery promises, deposit holds, OEM
                 programmes that apply.
               </p>

@@ -59,7 +59,7 @@ export default function SalesProcessResponseDisplay({
           </ul>
         </Section>
 
-        <Section label="Confirm with your manager / F&I / service" accent="border-orange-400">
+        <Section label="Confirm with your manager / Transaction Manager / service" accent="border-orange-400">
           <ul className="space-y-1.5">
             {response.whatToConfirm.map((q, i) => (
               <li key={i} className="flex items-start gap-2 text-sm text-gray-700">

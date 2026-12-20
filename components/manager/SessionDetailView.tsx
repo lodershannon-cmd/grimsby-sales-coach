@@ -305,7 +305,7 @@ function renderInputs(workflow: string, inputs: Record<string, unknown>) {
           {(inputs.priceGap as string) ? (
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500 mb-1">
-                Came down to a price / discount / trade-in the sales exec couldn&apos;t decide alone?
+                Came down to a price / discount / part-exchange the sales exec couldn&apos;t decide alone?
               </p>
               <p className="text-sm text-gray-800">{humanise(inputs.priceGap as string)}</p>
               {inputs.priceGap === 'yes' ? (
@@ -536,7 +536,7 @@ function renderResponse(workflow: string, r: Record<string, unknown>) {
                 Where it actually went
               </p>
               <p className="text-sm text-amber-900 leading-relaxed">
-                Road run properly, but a price / discount / trade-in gap above the sales exec&apos;s
+                Road run properly, but a price / discount / part-exchange gap above the sales exec&apos;s
                 authority — and the manager wasn&apos;t pulled in before the customer left. Coach
                 the escalation, not the close.
               </p>

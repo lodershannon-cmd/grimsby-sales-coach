@@ -6,6 +6,9 @@
 import { retrieveKnowledge, buildKnowledgeAddendum } from '../../lib/knowledge'
 import { GRIMSBY_CONTEXT } from '../../lib/prompts/grimsbyContext'
 import { SYSTEM_PROMPT } from '../../lib/coachPrompt'
+import { CALL_SCRIPTS } from '../../lib/content/scripts'
+import { SYSTEMS } from '../../lib/content/systems'
+import { CAD_CALL_HOURS } from '../../lib/content/settings'
 
 let failed = 0
 function check(name: string, ok: boolean) {
@@ -44,4 +47,17 @@ const payDoc = retrieveKnowledge('commission pay plan').map((d) => d.excerpt).jo
 check('pay plan holds no personal names', !/William Green|Jamie Mapley|Lewis Tuck|Adele Pascoe|Owen Dawson|Christopher Wood|Mitchell McMillan|Ebony|James Bryan/.test(payDoc))
 
 console.log(failed ? `\n  ${failed} failed` : '\n  all passed')
+
+console.log('Call scripts and systems')
+const idsFor = (q: string) => retrieveKnowledge(q).map((d) => d.id)
+check('K.I.T script found', idsFor('how do I open a keep in touch call from the contact diary').includes('grimsby-script-kit'))
+check('renewal script found', idsFor('customer finance agreement ends next month, renewal call').includes('grimsby-script-renewal'))
+check('prospecting script found', idsFor('ringing an old enquiry who bought elsewhere').includes('grimsby-script-prospecting'))
+check('CAD script found', idsFor('contact after delivery call').includes('grimsby-script-cad'))
+check('systems list found', idsFor('which system do I use to tag a call, wildix or pinnacle').includes('grimsby-systems'))
+check('CAD script uses the CAD setting', CALL_SCRIPTS.find((s) => s.id === 'cad')!.when.includes(String(CAD_CALL_HOURS)))
+check('no money or APR figures in any script line (bar the £99 deposit)', CALL_SCRIPTS.every((s) => s.stages.every((st) => st.say.every((l) => !/£\s?(?!99\b)\d|\bAPR\b/.test(l)))))
+check('no stored password in the systems list', !/password\s*[:=]/i.test(JSON.stringify(SYSTEMS)))
+check('no South African wording in scripts', !/whatsapp|\brand\b|popia|f&i/i.test(JSON.stringify(CALL_SCRIPTS)))
+
 if (failed) process.exit(1)

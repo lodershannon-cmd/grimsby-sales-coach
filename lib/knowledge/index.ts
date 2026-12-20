@@ -1,4 +1,5 @@
 import { GRIMSBY_CORPUS } from './grimsby'
+import { GRIMSBY_TOOLS_CORPUS } from './grimsbyTools'
 
 /**
  * Grimsby Sales Coach — Knowledge Base Retrieval
@@ -273,6 +274,7 @@ function scoreDocument(doc: CorpusDocument, queryLower: string): number {
 const EXCLUDED_LEGACY_IDS = new Set<string>()
 const CORPUS: CorpusDocument[] = [
   ...GRIMSBY_CORPUS,
+  ...GRIMSBY_TOOLS_CORPUS,
   ...LEGACY_CORPUS.filter((doc) => !EXCLUDED_LEGACY_IDS.has(doc.id)),
 ]
 

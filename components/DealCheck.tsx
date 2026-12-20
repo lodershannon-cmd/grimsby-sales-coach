@@ -234,7 +234,7 @@ export default function DealCheck({ leadSaveRecordId, role, onClose }: DealCheck
                 Get your manager in on the price gap — before the customer leaves.
               </p>
               <p className="text-sm text-slate-600 leading-relaxed">
-                You ran the road right. A price, discount or trade-in you can&apos;t decide on
+                You ran the road right. A price, discount or part-exchange you can&apos;t decide on
                 your own is the manager&apos;s call — pull him in while the customer&apos;s still
                 with you.
               </p>

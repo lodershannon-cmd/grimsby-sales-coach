@@ -32,7 +32,7 @@ export default async function CheckWordingPage() {
             Check my wording
           </h1>
           <p className="text-sm text-gray-600 mt-2 leading-relaxed">
-            About to send a WhatsApp, email or CRM note? Paste it here
+            About to send a text, email or CRM note? Paste it here
             first. Grimsby Sales Coach checks for commercial promises, fault
             admissions, missing manager-routing and tone issues, then
             returns a safer version you can send with confidence.

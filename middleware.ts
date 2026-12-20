@@ -58,6 +58,8 @@ const PROTECTED_PREFIXES = [
   '/check-wording',
   '/history',
   '/saved',
+  '/scripts',
+  '/help',
   '/notifications',
   '/profile',
   '/manager',

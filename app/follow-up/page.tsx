@@ -35,7 +35,7 @@ export default async function FollowUpPage() {
             Write a follow-up
           </h1>
           <p className="text-sm text-gray-600 mt-2 leading-relaxed">
-            Three message variants for WhatsApp, SMS, email or a phone-call
+            Three message variants for text, email or phone-call
             script — calibrated for the stage of your customer and the tone
             you want. No personal details, no commercial promises.
           </p>

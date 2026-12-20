@@ -512,7 +512,7 @@ export default function OnboardingWizard({ onComplete }: Props) {
               }
               maxLength={1000}
               rows={5}
-              placeholder={`Example:\n• Any customer complaint must come to me before any response\n• No delivery promises without my sign-off\n• Finance objections must always involve F&I\n• Discount requests above 2% need my approval`}
+              placeholder={`Example:\n• Any customer complaint must come to me before any response\n• No delivery promises without my sign-off\n• Finance objections must always involve Transaction Manager\n• Discount requests above 2% need my approval`}
               className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-navy/30 focus:border-brand-navy transition-colors resize-none leading-relaxed"
             />
             <p className="text-[10px] text-gray-400 mt-1 text-right">

@@ -176,7 +176,7 @@ export default async function ApprovalQueueList({
           </p>
           <p className="text-xs text-gray-400 mt-1">
             Flagged sessions appear here when staff coaching touches pricing,
-            finance, warranty, trade-in, delivery, refund, complaint or
+            finance, warranty, part-exchange, delivery, refund, complaint or
             policy elements.
           </p>
         </div>

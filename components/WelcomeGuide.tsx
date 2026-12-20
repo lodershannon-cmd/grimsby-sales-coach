@@ -40,7 +40,7 @@ const GUIDE_CONTENT: Record<
       'You can see your team\'s activity, review flagged sessions, and set approved wording for your dealership.',
     steps: [
       'The Approval queue shows sessions your team flagged — open each one and approve, request a rewrite, or decline.',
-      'Add Approved templates your team can copy for follow-ups, objections, trade-ins, and complaints.',
+      'Add Approved templates your team can copy for follow-ups, objections, part-exchanges, and complaints.',
       'Add Dealership rules to shape how coaching works — e.g. "We do not match competitor prices on the floor."',
       'Team sessions and Themes show what your staff are working on — anonymised, no customer details.',
     ],

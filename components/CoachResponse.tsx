@@ -291,7 +291,7 @@ export default function CoachResponse({
           <p className="text-sm text-gray-700 mt-1 leading-relaxed">
             {response.managerApprovalWarning && response.managerApprovalWarning.trim().length > 0
               ? response.managerApprovalWarning
-              : 'No commercial, legal, finance, warranty, trade-in, delivery, refund or policy element in this situation — no manager approval needed for this one. Standard professional conduct still applies.'}
+              : 'No commercial, legal, finance, warranty, part-exchange, delivery, refund or policy element in this situation — no manager approval needed for this one. Standard professional conduct still applies.'}
           </p>
         </Section>
       </div>

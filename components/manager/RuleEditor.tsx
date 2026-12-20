@@ -6,7 +6,7 @@
  * Manager writes plain-English policy text that gets injected into every
  * workflow prompt for staff at this dealership. Examples:
  *
- *   "We only do trade-in valuations through the used vehicle manager —
+ *   "We only do part-exchange valuations through the sales manager —
  *   never give a verbal indication on the floor."
  *
  *   "If a customer mentions a competitor quote, we ask for it in writing
@@ -104,7 +104,7 @@ export default function RuleEditor({
             type="text"
             value={ruleKey}
             onChange={(e) => setRuleKey(e.target.value)}
-            placeholder='e.g. "trade-in policy" or "competitor quotes"'
+            placeholder='e.g. "part-exchange policy" or "competitor quotes"'
             maxLength={80}
             className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent"
           />
@@ -123,7 +123,7 @@ export default function RuleEditor({
             onChange={(e) => setRuleText(e.target.value)}
             rows={5}
             maxLength={4000}
-            placeholder='e.g. "We only do trade-in valuations through the used vehicle manager — never give a verbal indication on the floor."'
+            placeholder='e.g. "We only do part-exchange valuations through the sales manager — never give a verbal indication on the floor."'
             className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent leading-relaxed"
           />
           <p className="text-[10px] text-gray-400 mt-1 tabular-nums">

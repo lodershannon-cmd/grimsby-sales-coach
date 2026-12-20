@@ -125,7 +125,7 @@ export default async function ManagerPage() {
               >
                 Approved templates →
               </Link>
-              <HelpTooltip text="Write reusable wording your team can copy for common situations — follow-ups, objections, complaints, trade-ins. Your team sees these on their home screen." />
+              <HelpTooltip text="Write reusable wording your team can copy for common situations — follow-ups, objections, complaints, part-exchanges. Your team sees these on their home screen." />
             </span>
             <span className="inline-flex items-center gap-0.5">
               <Link
@@ -134,7 +134,7 @@ export default async function ManagerPage() {
               >
                 Dealership rules →
               </Link>
-              <HelpTooltip text="Write plain-English policies that shape every coaching response for your team. Example: 'We only do trade-in valuations through the used vehicle manager.'" />
+              <HelpTooltip text="Write plain-English policies that shape every coaching response for your team. Example: 'We only do part-exchange valuations through the sales manager.'" />
             </span>
             <span className="inline-flex items-center gap-0.5">
               <Link

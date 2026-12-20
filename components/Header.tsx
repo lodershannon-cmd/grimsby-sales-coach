@@ -128,6 +128,20 @@ export default function Header({ showBack = false, onBack, backHref, backLabel =
           ) : email ? (
             <>
               <NotificationBell />
+              <Link
+                href="/scripts"
+                className="text-xs text-blue-200 hover:text-white font-medium px-1.5 py-1"
+                title="Call scripts"
+              >
+                Scripts
+              </Link>
+              <Link
+                href="/help"
+                className="text-xs text-blue-200 hover:text-white font-medium px-1.5 py-1"
+                title="Which system for what"
+              >
+                Help
+              </Link>
               {isManager && (
                 <Link
                   href="/manager"

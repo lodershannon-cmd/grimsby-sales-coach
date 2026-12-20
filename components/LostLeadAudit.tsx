@@ -51,7 +51,7 @@ const QUESTIONS: AuditQuestion[] = [
       { value: 'vehicle_not_available',     label: 'Vehicle not available / wrong spec' },
       { value: 'customer_changed_mind',     label: 'Customer changed their mind' },
       { value: 'customer_not_ready_to_buy', label: 'Customer not ready to buy' },
-      { value: 'trade_in_value_dispute',    label: 'Trade-in value dispute' },
+      { value: 'trade_in_value_dispute',    label: 'Part-exchange value dispute' },
       { value: 'poor_customer_experience',  label: 'Customer was unhappy with the experience' },
       { value: 'delivery_delay',            label: 'Delivery delay caused them to walk' },
       { value: 'lost_contact_ghosted',      label: 'Lost contact / customer stopped responding' },
