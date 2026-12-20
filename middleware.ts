@@ -108,6 +108,23 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
+  // Private test lock — when ALLOWED_EMAILS is set (comma-separated), only
+  // those accounts may use the app. Anyone else is signed out and refused.
+  const allowed = (process.env.ALLOWED_EMAILS ?? '')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean)
+  if (user && allowed.length > 0 && !allowed.includes((user.email ?? '').toLowerCase())) {
+    await supabase.auth.signOut()
+    if (request.nextUrl.pathname.startsWith('/api/')) {
+      return NextResponse.json({ error: 'This account is not allowed to use this app.' }, { status: 403 })
+    }
+    const url = request.nextUrl.clone()
+    url.pathname = '/sign-in'
+    url.search = '?error=not_allowed'
+    return NextResponse.redirect(url)
+  }
+
   // Login gate — app routes require sign-in. Marketing/legal pages, the public
   // example page, the sign-up/sign-in routes and API routes stay open.
   if (!user) {

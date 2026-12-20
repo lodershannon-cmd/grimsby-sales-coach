@@ -21,6 +21,8 @@ type SignInMethod = 'otp' | 'password'
 const ERROR_MESSAGES: Record<string, string> = {
   missing_code:
     'That sign-in link is incomplete. Request a fresh email below or enter the code from a recent email.',
+  not_allowed:
+    'This is a private test version. Your account is not on the list of people allowed to use it.',
   callback_failed:
     'That sign-in link did not work — it may have expired or already been used. Request a new email below, or enter the code from a recent email.',
 }
