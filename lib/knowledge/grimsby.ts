@@ -12,10 +12,10 @@
  *  - Sales manager pay gateways, manufacturer dealer incentives and anyone's
  *    personal pay plan. The group Sales Executive bonus plan IS included.
  *
- * Rules still waiting for Shannon's ruling are written as "ask your sales
- * manager" so the coach never teaches a rule that has not been decided:
- *  - Overnight lead deadline versus the 09:00 start and training times.
- *  - Loss approval: any loss versus trade losses over £500.
+ * Shannon's rulings of 20 December 2026: contact-after-delivery call within
+ * 48 hours; overnight leads called the next working morning before 10:00;
+ * lost sales agreed by the sales manager only; loss deals approved by the
+ * Dealer Principal or Craig Carter only.
  * Used car pricing and ageing now follow Group policy V20 (Craig Carter,
  * issued 11 December 2026, enforced from 1 January 2027).
  * Salespeople do not price cars or approve losses, so the coach only ever
@@ -72,7 +72,7 @@ Showroom and forecourt:
     excerpt: `GRIMSBY DAILY ROUTINE FOR SALESPEOPLE
 - Staff start at 09:00. From 09:00 to 09:30 your sales manager holds the team morning meeting and goes through yesterday's appointments booked and kept.
 - Training is between 09:30 and 10:30: sales training on Wednesdays, valuation and used car training on Thursdays.
-- Call new leads fast. Daytime leads are called within one hour. Your sales manager will confirm the deadline for overnight leads.
+- Call new leads fast. Daytime leads are called within one hour. Overnight leads are called the next working morning, before 10:00.
 - Call every customer due a reminder call today and log it today.
 - Keep-in-touch and renewal calls are done every day with nothing left outstanding. Every customer is called in the week they collect their car.
 - Tag keep-in-touch calls "K.I.T Call" in Wildix during the call or within 20 minutes. Renewal calls are tagged both "K.I.T Call" and "Renewal". The group report only counts the K.I.T tag, so a call tagged "Renewal" alone does not count.
@@ -84,7 +84,7 @@ Showroom and forecourt:
     id: 'grimsby-leads',
     title: 'Grimsby Lead Handling and Follow-Up Rules',
     keywords: [
-      'lead', 'leads', 'enquiry', 'enquiries', 'follow up', 'follow-up', 'call back',
+      'lead', 'leads', 'overnight', 'last night', 'enquiry', 'enquiries', 'follow up', 'follow-up', 'call back',
       'callback', 'no answer', 'answer machine', 'voicemail', 'appointment', 'book',
       'booking', 'confirm', 'lost sale', 'lost', 'cold', 'not interested', 'next week',
       'byd lead', 'note', 'notes', 'crm', 'pinnacle', 'pinewood', 'reminder',
@@ -93,11 +93,12 @@ Showroom and forecourt:
 What every call is for: to book an appointment, not to quote a price. Offer the customer two times. Ask for every person who will make the decision to come in, and for any documents they need to bring. Every call ends with a booked time to come in.
 Confirming appointments: confirm every appointment by call or text the day before and on the morning.
 Daily contact rules:
+SPEED: daytime leads are called within one hour; overnight leads are called the next working morning, before 10:00.
 1. Every live customer is contacted every working day until they buy or say no.
 2. The next call is always the next working day.
 3. If a salesperson is off for any reason, the sales manager or Transaction Manager calls their customers that day.
 4. "Call me back in a week" is not accepted. Find the real reason and book the customer in within one or two days.
-5. No lost sale without the sales manager agreeing it, and only when the customer has said clearly they are not buying.
+5. Only the sales manager can agree a lost sale, and only when the customer has said clearly they are not buying. A deal at a loss is different: only the Dealer Principal or Craig Carter can approve it.
 6. Every note ends with the appointment or test drive booked, or the reason and tomorrow's call.
 7. Moving a diary date is not a follow-up.
 8. No enquiry is dropped after one contact. The sales manager calls at the second and third contact.
@@ -220,7 +221,7 @@ Commission is paid per delivered car, on the rate you reach for the quarter, bac
 - Also: quote a service plan on every retail deal (paid as calculated by eDynamix); fleet referrals £10, £20 or £30.
 WHAT LOSES YOU COMMISSION
 - APEX / Consumer Duty not suitably, fully or accurately completed: 100% of the commission on that deal is lost.
-- No contact-after-delivery (CAD) call within 24 hours, tagged in Wildix: no commission on that deal.
+- No contact-after-delivery (CAD) call within 48 hours, tagged in Wildix: no commission on that deal.
 - A valid customer complaint attributable to you: £250 deduction.
 - Any car still "unable to admin" when commissions are published (normally the 9th): £100 deduction.
 - Finance or an insurance product cancelled or settled early within three months: commission reclaimed.

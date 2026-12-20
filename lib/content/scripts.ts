@@ -203,7 +203,7 @@ export const CALL_SCRIPTS: CallScript[] = [
       { ifTheySay: 'I\'m going to keep the car and pay the final payment.', youSay: 'That\'s absolutely one of your options. Would it still be worth seeing the others, so you can compare? There\'s no obligation.' },
       { ifTheySay: 'I owe more than the car is worth.', youSay: 'That does happen, and there may still be options. [name] can look at it properly for you.', then: 'Book them with the Transaction Manager. Never lose-sale a negative equity customer on the phone.' },
       { ifTheySay: 'I\'ll just hand it back.', youSay: 'That\'s fine. Can I make sure you know how the hand-back works, and would it help to see what else is available before you decide?', then: 'Note the decision and ask permission to keep in touch.' },
-      { ifTheySay: 'I\'m going to another dealer.', youSay: 'Thanks for telling me. What made you decide that? Before you commit, would it be worth comparing with what we can do?', then: 'Record the reason. Only the sales manager can agree a lost sale.' },
+      { ifTheySay: 'I\'m going to another dealer.', youSay: 'Thanks for telling me. What made you decide that? Before you commit, would it be worth comparing with what we can do?', then: 'Record the reason. Only your sales manager can agree a lost sale.' },
       { ifTheySay: 'I can\'t afford anything at the moment.', youSay: 'Thank you for telling me. There\'s no pressure at all. Would it help if [name] went through your options with you?', then: 'Treat this as a possible sign of vulnerability. Note it and tell the Transaction Manager. Do not push.' },
     ],
     noAnswer: [
@@ -269,7 +269,7 @@ export const CALL_SCRIPTS: CallScript[] = [
       { signal: 'A service customer is waiting in the showroom.', bridge: 'While your car\'s in, can I show you what it\'s worth against something newer? It only takes ten minutes, with no obligation.' },
     ],
     responses: [
-      { ifTheySay: 'I\'ve bought something else.', youSay: 'Congratulations. Can I ask what made you choose it? It helps us get better.', then: 'Record the reason. Ask if you can keep in touch. The sales manager decides whether it becomes a lost sale.' },
+      { ifTheySay: 'I\'ve bought something else.', youSay: 'Congratulations. Can I ask what made you choose it? It helps us get better.', then: 'Record the reason. Ask if you can keep in touch. Only your sales manager can agree it as a lost sale.' },
       { ifTheySay: 'Not yet, maybe in March.', youSay: 'That\'s fine. What\'s happening in March? If we look now, you\'ll know your options in good time. Could you come in [day] or [day]?', then: 'If they will not book, set the next call for a set date, never a vague one.' },
       { ifTheySay: 'Just give me your best price.', youSay: 'The price depends on the car, your part-exchange and how you want to pay, so I\'d rather give you a real figure than a guess. Let\'s sit down and do it properly.', then: 'Never quote a price to win the visit.' },
       { ifTheySay: 'Grimsby is too far for me.', youSay: 'I understand. A lot of our customers come in from further out, and we\'ll have everything ready so it\'s one visit. I can do [day] or [day].', then: 'Offer a walkaround video of the car first if that helps.' },

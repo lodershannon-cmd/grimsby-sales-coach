@@ -60,4 +60,13 @@ check('no money or APR figures in any script line (bar the £99 deposit)', CALL_
 check('no stored password in the systems list', !/password\s*[:=]/i.test(JSON.stringify(SYSTEMS)))
 check('no South African wording in scripts', !/whatsapp|\brand\b|popia|f&i/i.test(JSON.stringify(CALL_SCRIPTS)))
 
+console.log('Shannon rulings, 20 December 2026')
+check('CAD call set to 48 hours', CAD_CALL_HOURS === 48)
+check('overnight lead rule in context', GRIMSBY_CONTEXT.includes('next working morning, before 10:00'))
+check('loss deals need DP or Craig Carter', GRIMSBY_CONTEXT.includes('Craig Carter'))
+check('lost sale agreed by sales manager only', GRIMSBY_CONTEXT.includes('only person who can agree a lost sale'))
+check('no undecided-rule wording left', !/NOT YET DECIDED/.test(GRIMSBY_CONTEXT))
+const leadDocs = retrieveKnowledge('overnight lead came in last night when do I call').map((d) => d.excerpt).join(' ')
+check('overnight lead answer retrievable', leadDocs.includes('before 10:00'))
+
 if (failed) process.exit(1)

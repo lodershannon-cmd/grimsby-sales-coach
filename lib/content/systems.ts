@@ -224,7 +224,7 @@ export const HOW_TOS: HowTo[] = [
     id: 'new-enquiry',
     title: 'Handle a new enquiry',
     steps: [
-      'Call within one hour during the day. Overnight leads: your sales manager will confirm the deadline.',
+      'Call daytime leads within one hour. Overnight leads are called the next working morning, before 10:00.',
       'The call is to book an appointment, not to quote a price. Offer two times.',
       'Take the postcode and tick GDPR in DealerWeb before saving.',
       'Every note ends with the booked appointment, or the reason and the next call (the next working day).',

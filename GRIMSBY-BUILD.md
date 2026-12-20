@@ -48,3 +48,11 @@
 - Overnight lead deadline; lost sale approval route.
 - Wildix, eVA, Velocity, APEX, BYD, Honda and Zoho access routes.
 - The Get the Edge words and phrases, the K.I.T policy as a PDF, any APEX or ITC checklist.
+
+## Layer 6 — Shannon's rulings (20 December 2026)
+
+- Contact-after-delivery call: within **48 hours** (`CAD_CALL_HOURS` in `lib/content/settings.ts`). The 2027 pay plan document says 24 hours for commission; the two need to match before go-live.
+- Overnight leads: called **the next working morning, before 10:00**. Daytime leads within one hour.
+- Lost sales: agreed by **the sales manager only**.
+- Deals at a loss: approved by **the Dealer Principal or Craig Carter only**.
+- The "not yet decided" wording has been removed from the coach.
