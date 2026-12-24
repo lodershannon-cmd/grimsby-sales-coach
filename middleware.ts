@@ -60,6 +60,8 @@ const PROTECTED_PREFIXES = [
   '/saved',
   '/scripts',
   '/process',
+  '/products',
+  '/training',
   '/help',
   '/notifications',
   '/profile',

@@ -17,8 +17,13 @@ export default function ProcessPage() {
       <Header backHref="/home" backLabel="Home" />
       <main className="max-w-2xl mx-auto px-4 pb-16">
         <section className="pt-8 pb-2">
-          <h1 className="text-2xl font-bold text-brand-navy">Sales process</h1>
-          <p className="text-sm text-gray-600 mt-2">{SALES_PROCESS_NAME}. Every customer, every time.</p>
+          <h1 className="text-2xl font-bold text-brand-navy">Processes</h1>
+          <div className="grid grid-cols-2 gap-2 mt-4">
+            <Link href="/scripts" className="bg-white rounded-xl border border-gray-100 shadow-sm p-3 text-sm font-semibold text-brand-navy">Call scripts<span className="block text-xs font-normal text-gray-600">K.I.T, renewals, prospecting, after delivery</span></Link>
+            <Link href="/help" className="bg-white rounded-xl border border-gray-100 shadow-sm p-3 text-sm font-semibold text-brand-navy">Daily how-tos<span className="block text-xs font-normal text-gray-600">Logging calls, securing a car, opt-outs</span></Link>
+          </div>
+          <h2 className="text-lg font-bold text-brand-navy mt-6">Sales process</h2>
+          <p className="text-sm text-gray-600 mt-1">{SALES_PROCESS_NAME}. Every customer, every time.</p>
         </section>
         <div className="space-y-2 mt-4">
           {SALES_PROCESS.map((st) => (

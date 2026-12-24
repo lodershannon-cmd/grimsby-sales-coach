@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import PostHogProvider from '@/components/PostHogProvider'
+import TabBar from '@/components/TabBar'
 
 export const metadata: Metadata = {
   title: 'Grimsby Sales Coach',
@@ -41,7 +42,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' }}>
-        <PostHogProvider>{children}</PostHogProvider>
+        <PostHogProvider>
+          <div className="pb-20">{children}</div>
+          <TabBar />
+        </PostHogProvider>
       </body>
     </html>
   )

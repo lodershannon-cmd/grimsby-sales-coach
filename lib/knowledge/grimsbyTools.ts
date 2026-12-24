@@ -6,6 +6,7 @@
 import { CALL_SCRIPTS, type CallScript } from '../content/scripts'
 import { HOW_TOS, SYSTEMS } from '../content/systems'
 import { SALES_PROCESS } from '../content/salesProcess'
+import { PRODUCTS, PRODUCTS_INTRO } from '../content/products'
 import type { GrimsbyCorpusDocument } from './grimsby'
 
 const SCRIPT_KEYWORDS: Record<string, string[]> = {
@@ -37,7 +38,32 @@ const PROCESS_KEYWORDS: Record<string, string[]> = {
   'handover': ['handover', 'delivery', 'hand over', 'referral'],
 }
 
+const PRODUCT_KEYWORDS: Record<string, string[]> = {
+  gap: ['gap', 'asset protection', 'write off', 'written off', 'stolen'],
+  cosmetic: ['cosmetic', 'smart repair', 'scuff', 'scratch', 'dent'],
+  'alloy-tyre': ['alloy', 'wheel', 'tyre', 'kerb', 'kerbing', 'puncture'],
+  paint: ['paint protection', 'diamondbrite', 'paint', 'interior protection'],
+  'service-plan': ['service plan', 'servicing', 'edynamix'],
+  'used-warranty': ['warranty', 'car care plan', 'extended warranty'],
+}
+
 export const GRIMSBY_TOOLS_CORPUS: GrimsbyCorpusDocument[] = [
+  ...PRODUCTS.map((p) => ({
+    id: `grimsby-product-${p.id}`,
+    title: `Product: ${p.name}`,
+    keywords: [...(PRODUCT_KEYWORDS[p.id] ?? [p.id]), 'product', 'products'],
+    excerpt: [
+      `${p.name.toUpperCase()}: ${p.whatItIs}`,
+      `Suits: ${p.suits.join(' ')}`,
+      `Set it up: ${p.setItUp.join(' ')}`,
+      `Words to use: ${p.say.map((l) => `"${l}"`).join(' ')}`,
+      p.leaveToTm,
+      `Pay plan: ${p.countsOnPayPlan}`,
+      `Never: ${p.never.join(' ')}`,
+      PRODUCTS_INTRO,
+      'The Products page (/products) has all of them.',
+    ].join('\n'),
+  })),
   ...SALES_PROCESS.map((st) => ({
     id: `grimsby-process-${st.id}`,
     title: `Grimsby sales process: ${st.title}`,
