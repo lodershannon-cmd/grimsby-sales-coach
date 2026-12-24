@@ -28,7 +28,7 @@ import {
   ShieldQuestion,
   PenLine,
   GraduationCap,
-  Lightbulb, PhoneCall, HelpCircle } from 'lucide-react'
+  Lightbulb, PhoneCall, HelpCircle, ListChecks } from 'lucide-react'
 import QuickActionCard from '@/components/QuickActionCard'
 import Header from '@/components/Header'
 import HomeRecentCoaching from '@/components/HomeRecentCoaching'
@@ -51,6 +51,13 @@ function SectionSkeleton({ rows = 2 }: { rows?: number }) {
 }
 
 const QUICK_ACTIONS = [
+  {
+    href: '/process',
+    icon: ListChecks,
+    title: 'Sales process',
+    subtitle: 'Every step from enquiry to handover, the Grimsby way.',
+    badge: 'new' as const,
+  },
   {
     href: '/scripts',
     icon: PhoneCall,

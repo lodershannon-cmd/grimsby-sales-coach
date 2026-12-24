@@ -59,6 +59,7 @@ const PROTECTED_PREFIXES = [
   '/history',
   '/saved',
   '/scripts',
+  '/process',
   '/help',
   '/notifications',
   '/profile',

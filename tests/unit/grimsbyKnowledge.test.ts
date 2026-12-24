@@ -69,4 +69,11 @@ check('no undecided-rule wording left', !/NOT YET DECIDED/.test(GRIMSBY_CONTEXT)
 const leadDocs = retrieveKnowledge('overnight lead came in last night when do I call').map((d) => d.excerpt).join(' ')
 check('overnight lead answer retrievable', leadDocs.includes('before 10:00'))
 
+console.log('Sales process (CPR)')
+check('trial close stage found', idsFor('how do I trial close after the test drive').includes('grimsby-process-trial-close-offer'))
+check('appraisal stage found', idsFor('customer wants a part-exchange appraisal').includes('grimsby-process-part-exchange'))
+check('be back stage found', idsFor('customer walked, no sale, be back card').includes('grimsby-process-no-sale'))
+check('no 4-square or monthly selling by salesperson', GRIMSBY_CONTEXT.includes('never presents monthly payments'))
+check('no out of date FSA wording', !/FSA IDD/.test(JSON.stringify(require('../../lib/content/salesProcess').SALES_PROCESS)))
+
 if (failed) process.exit(1)

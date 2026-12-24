@@ -27,5 +27,11 @@ export const MOTABILITY_RENEWAL_DAYS = 90
  */
 export const OVERNIGHT_LEAD_DEADLINE = 'the next working morning, before 10:00'
 
+/**
+ * Online enquiries are acknowledged within this many minutes (group CPR
+ * process), then phoned within DAYTIME_LEAD_MINUTES.
+ */
+export const LEAD_ACKNOWLEDGE_MINUTES = 15
+
 /** Daytime leads are called within this many minutes. */
 export const DAYTIME_LEAD_MINUTES = 60

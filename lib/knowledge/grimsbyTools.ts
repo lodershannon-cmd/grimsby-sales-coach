@@ -5,6 +5,7 @@
 
 import { CALL_SCRIPTS, type CallScript } from '../content/scripts'
 import { HOW_TOS, SYSTEMS } from '../content/systems'
+import { SALES_PROCESS } from '../content/salesProcess'
 import type { GrimsbyCorpusDocument } from './grimsby'
 
 const SCRIPT_KEYWORDS: Record<string, string[]> = {
@@ -26,7 +27,30 @@ function scriptExcerpt(s: CallScript): string {
   return lines.join('\n')
 }
 
+const PROCESS_KEYWORDS: Record<string, string[]> = {
+  'online-enquiry': ['online enquiry', 'internet enquiry', 'web lead', 'email enquiry', 'react', 're-act', 'video', 'autotrader lead', 'respond', 'acknowledge'],
+  'meet-greet': ['greet', 'meet', 'walk in', 'walk-in', 'needs', 'rapport', 'questions to ask', 'showroom'],
+  'part-exchange': ['part-exchange', 'part exchange', 'px', 'appraisal', 'appraise', 'valuation', 'value my car', 'trade'],
+  'present-demo': ['walkaround', 'walk around', 'presentation', 'present', 'demo', 'test drive', 'features', 'meet or exceed'],
+  'trial-close-offer': ['trial close', 'close', 'closing', 'offer', 'negotiate', 'negotiation', 'objection', 'figures', 'promise', 'deposit', 'order', 'take over', 'commit'],
+  'no-sale': ['no sale', 'be back', 'walked', 'did not buy', 'card', 'letter'],
+  'handover': ['handover', 'delivery', 'hand over', 'referral'],
+}
+
 export const GRIMSBY_TOOLS_CORPUS: GrimsbyCorpusDocument[] = [
+  ...SALES_PROCESS.map((st) => ({
+    id: `grimsby-process-${st.id}`,
+    title: `Grimsby sales process: ${st.title}`,
+    keywords: PROCESS_KEYWORDS[st.id] ?? [st.id],
+    excerpt: [
+      `${st.title.toUpperCase()} — ${st.purpose}`,
+      st.steps.join(' '),
+      st.say ? `Words to use: ${st.say.map((l) => `"${l}"`).join(' ')}` : '',
+      st.manager ?? '',
+      st.never ? `Never: ${st.never.join(' ')}` : '',
+      `The full process is on the Sales process page (/process).`,
+    ].filter(Boolean).join('\n'),
+  })),
   ...CALL_SCRIPTS.map((s) => ({
     id: `grimsby-script-${s.id}`,
     title: s.title,

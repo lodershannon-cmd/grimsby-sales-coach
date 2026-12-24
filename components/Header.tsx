@@ -129,6 +129,13 @@ export default function Header({ showBack = false, onBack, backHref, backLabel =
             <>
               <NotificationBell />
               <Link
+                href="/process"
+                className="text-xs text-blue-200 hover:text-white font-medium px-1.5 py-1"
+                title="Sales process"
+              >
+                Process
+              </Link>
+              <Link
                 href="/scripts"
                 className="text-xs text-blue-200 hover:text-white font-medium px-1.5 py-1"
                 title="Call scripts"
