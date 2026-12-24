@@ -54,7 +54,10 @@ export const GRIMSBY_TOOLS_CORPUS: GrimsbyCorpusDocument[] = [
     keywords: [...(PRODUCT_KEYWORDS[p.id] ?? [p.id]), 'product', 'products'],
     excerpt: [
       `${p.name.toUpperCase()}: ${p.whatItIs}`,
+      `Benefits: ${p.benefits.join(' ')}`,
       `Suits: ${p.suits.join(' ')}`,
+      `How to sell it: ${p.howToSell.join(' ')}`,
+      `Customer questions: ${p.faq.map((f) => `"${f.q}" → "${f.a}"`).join(' ')}`,
       `Set it up: ${p.setItUp.join(' ')}`,
       `Words to use: ${p.say.map((l) => `"${l}"`).join(' ')}`,
       p.leaveToTm,

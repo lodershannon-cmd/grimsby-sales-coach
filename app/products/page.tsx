@@ -34,10 +34,26 @@ export default function ProductsPage() {
                 <span className="text-base font-bold text-brand-navy">{p.name}</span>
                 <span className="block text-xs text-gray-600 mt-1">{p.whatItIs}</span>
               </summary>
+              <List title="Benefits to the customer" items={p.benefits} />
               <List title="Who it suits" items={p.suits} />
               <List title="Set it up earlier in the sale" items={p.setItUp} />
+              <div className="mt-3">
+                <p className="text-xs font-bold uppercase text-brand-navy mb-1">How to sell it</p>
+                <ol className="list-decimal pl-5 space-y-1 text-sm text-gray-800">{p.howToSell.map((h) => <li key={h}>{h}</li>)}</ol>
+              </div>
               <div className="mt-3 space-y-2">
                 {p.say.map((l) => <p key={l} className="text-sm text-gray-900 border-l-4 border-brand-gold pl-3">&ldquo;{l}&rdquo;</p>)}
+              </div>
+              <div className="mt-3">
+                <p className="text-xs font-bold uppercase text-brand-navy mb-1">Questions customers ask</p>
+                <div className="space-y-2">
+                  {p.faq.map((f) => (
+                    <details key={f.q} className="rounded-xl border border-gray-200 p-3">
+                      <summary className="text-sm font-semibold text-gray-900 cursor-pointer">&ldquo;{f.q}&rdquo;</summary>
+                      <p className="text-sm text-gray-700 mt-2">&ldquo;{f.a}&rdquo;</p>
+                    </details>
+                  ))}
+                </div>
               </div>
               <p className="text-sm text-brand-navy bg-amber-50 border border-amber-200 rounded-xl p-3 mt-3">{p.leaveToTm}</p>
               <p className="text-xs text-gray-600 mt-2"><span className="font-semibold">Pay plan:</span> {p.countsOnPayPlan}</p>
