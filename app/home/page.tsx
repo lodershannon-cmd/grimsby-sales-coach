@@ -37,6 +37,7 @@ import HomeApprovedTemplates from '@/components/HomeApprovedTemplates'
 import HomeManagerBanner from '@/components/HomeManagerBanner'
 import WelcomeGuide from '@/components/WelcomeGuide'
 import { getSessionUser } from '@/lib/auth/session'
+import { createClient as createServerSupabase } from '@/lib/supabase/server'
 
 /** Thin skeleton while Supabase data loads below-the-fold */
 function SectionSkeleton({ rows = 2 }: { rows?: number }) {
@@ -165,6 +166,13 @@ export default async function HomePage({
     redirect('/manager')
   }
 
+  let isAccessAdmin = false
+  if (user) {
+    const sb = await createServerSupabase()
+    const { data } = await sb.rpc('is_access_admin')
+    isAccessAdmin = data === true
+  }
+
   const dealershipLabel = user?.dealership_name
     ? ` — ${user.dealership_name}`
     : ''
@@ -199,6 +207,19 @@ export default async function HomePage({
               dealershipName={user.dealership_name}
               jobTitle={user.job_title}
             />
+          </div>
+        )}
+
+        {/* Team access — Dealer Principal only */}
+        {isAccessAdmin && (
+          <div className="pt-4">
+            <Link
+              href="/team-access"
+              className="flex items-center justify-between bg-white border border-gray-200 rounded-xl px-4 py-3 hover:border-brand-navy transition-colors"
+            >
+              <span className="text-sm font-bold text-brand-navy">Team access</span>
+              <span className="text-xs text-gray-500">Switch salespeople on or off →</span>
+            </Link>
           </div>
         )}
 

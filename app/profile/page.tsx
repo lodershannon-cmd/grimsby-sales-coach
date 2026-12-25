@@ -18,6 +18,7 @@
 import Link from 'next/link'
 import Header from '@/components/Header'
 import ProfileForm from '@/components/ProfileForm'
+import SetPasswordForm from '@/components/SetPasswordForm'
 import { getSessionUser } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
@@ -45,6 +46,9 @@ export default async function ProfilePage() {
     dealershipName = (dealership?.name as string) ?? null
   }
 
+  const supabaseForAccess = await createClient()
+  const { data: isAccessAdmin } = await supabaseForAccess.rpc('is_access_admin')
+
   return (
     <div className="min-h-screen bg-brand-cream">
       <Header backHref="/home" backLabel="Home" />
@@ -68,6 +72,18 @@ export default async function ProfilePage() {
           seatStatus={user.seat_status}
           dealershipName={dealershipName}
         />
+
+        <SetPasswordForm />
+
+        {isAccessAdmin === true && (
+          <Link
+            href="/team-access"
+            className="mt-6 block bg-white rounded-2xl border border-gray-200 p-5 hover:border-brand-navy transition-colors"
+          >
+            <p className="text-base font-bold text-brand-navy">Team access</p>
+            <p className="text-xs text-gray-500 mt-1">Add salespeople and switch them on or off.</p>
+          </Link>
+        )}
 
         <div className="mt-6 text-center">
           <Link

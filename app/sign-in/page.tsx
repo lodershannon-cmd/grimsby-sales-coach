@@ -22,7 +22,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   missing_code:
     'That sign-in link is incomplete. Request a fresh email below or enter the code from a recent email.',
   not_allowed:
-    'This is a private test version. Your account is not on the list of people allowed to use it.',
+    'This email is not switched on for the Grimsby Sales Coach. Speak to your Dealer Principal.',
   callback_failed:
     'That sign-in link did not work — it may have expired or already been used. Request a new email below, or enter the code from a recent email.',
 }
@@ -82,6 +82,22 @@ export default function SignInPage({
     setErrorMsg(null)
 
     const supabase = createClient()
+
+    // Only people the Dealer Principal has switched on get a sign-in email.
+    // Checking first means nobody else uses up the email allowance.
+    const { data: allowed, error: checkError } = await supabase.rpc('can_sign_in', {
+      p_email: email.trim(),
+    })
+    if (checkError || allowed !== true) {
+      setErrorMsg(
+        checkError
+          ? 'Could not check your access just now. Please try again in a minute.'
+          : 'This email is not switched on for the Grimsby Sales Coach. Speak to your Dealer Principal.'
+      )
+      setState('idle')
+      return
+    }
+
     const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`
 
     const { error } = await supabase.auth.signInWithOtp({
@@ -96,7 +112,7 @@ export default function SignInPage({
         /rate limit|security purposes|too many/i.test(error.message) ||
         error.status === 429
       const friendly = isRateLimit
-        ? `Too many sign-in attempts. Please wait a minute and try again. (${error.message})`
+        ? 'Too many sign-in emails have been sent in the last hour. If you have set a password, use the Password tab. Otherwise try again later.'
         : `Could not send sign-in email: ${error.message}`
       setErrorMsg(friendly)
       setState('idle')

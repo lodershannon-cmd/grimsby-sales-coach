@@ -66,6 +66,7 @@ const PROTECTED_PREFIXES = [
   '/notifications',
   '/profile',
   '/manager',
+  '/team-access',
   '/manager-help',
   '/onboard',
 ]
@@ -111,21 +112,34 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  // Private test lock — when ALLOWED_EMAILS is set (comma-separated), only
-  // those accounts may use the app. Anyone else is signed out and refused.
-  const allowed = (process.env.ALLOWED_EMAILS ?? '')
-    .split(',')
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean)
-  if (user && allowed.length > 0 && !allowed.includes((user.email ?? '').toLowerCase())) {
-    await supabase.auth.signOut()
-    if (request.nextUrl.pathname.startsWith('/api/')) {
-      return NextResponse.json({ error: 'This account is not allowed to use this app.' }, { status: 403 })
+  // Access control. The Dealer Principal switches staff on and off on the
+  // Team access page (table public.staff_access). Owner emails in the
+  // ALLOWED_EMAILS env var always get in, so the Dealer Principal can never
+  // lock himself out. Anyone else signed in but not switched on is signed out
+  // and refused. Fails closed if the check errors.
+  if (user) {
+    const owners = (process.env.ALLOWED_EMAILS ?? '')
+      .split(',')
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean)
+    const email = (user.email ?? '').toLowerCase()
+    let permitted = owners.includes(email)
+    if (!permitted) {
+      const { data, error } = await supabase.rpc('has_staff_access')
+      permitted = !error && data === true
     }
-    const url = request.nextUrl.clone()
-    url.pathname = '/sign-in'
-    url.search = '?error=not_allowed'
-    return NextResponse.redirect(url)
+    if (!permitted) {
+      await supabase.auth.signOut()
+      if (request.nextUrl.pathname.startsWith('/api/')) {
+        return NextResponse.json({ error: 'This account is not switched on for the Grimsby Sales Coach.' }, { status: 403 })
+      }
+      const url = request.nextUrl.clone()
+      url.pathname = '/sign-in'
+      url.search = '?error=not_allowed'
+      const redirect = NextResponse.redirect(url)
+      supabaseResponse.cookies.getAll().forEach((c) => redirect.cookies.set(c))
+      return redirect
+    }
   }
 
   // Login gate — app routes require sign-in. Marketing/legal pages, the public
