@@ -6,7 +6,7 @@
 import { CALL_SCRIPTS, type CallScript } from '../content/scripts'
 import { HOW_TOS, SYSTEMS } from '../content/systems'
 import { SALES_PROCESS } from '../content/salesProcess'
-import { PRODUCTS, PRODUCTS_INTRO } from '../content/products'
+import { PRODUCTS, PRODUCTS_INTRO, PRODUCT_RULES, INSURANCE_FAQ } from '../content/products'
 import type { GrimsbyCorpusDocument } from './grimsby'
 
 const SCRIPT_KEYWORDS: Record<string, string[]> = {
@@ -39,13 +39,20 @@ const PROCESS_KEYWORDS: Record<string, string[]> = {
 }
 
 const PRODUCT_KEYWORDS: Record<string, string[]> = {
-  gap: ['gap', 'asset protection', 'write off', 'written off', 'stolen'],
-  cosmetic: ['cosmetic', 'smart repair', 'scuff', 'scratch', 'dent'],
-  'alloy-tyre': ['alloy', 'wheel', 'tyre', 'kerb', 'kerbing', 'puncture'],
-  paint: ['paint protection', 'diamondbrite', 'paint', 'interior protection'],
+  diamondbrite: ['diamondbrite', 'paint protection', 'ceramic', 'paint', 'interior protection', 'seat protection', 'leather', 'polish', 'wax'],
+  cosmetic: ['cosmetic', 'smart repair', 'scuff', 'scratch', 'dent', 'chip', 'car park'],
+  alloy: ['alloy', 'wheel', 'kerb', 'kerbing', 'kerbed'],
+  tyre: ['tyre', 'tyres', 'puncture', 'blowout'],
+  gap: ['gap', 'asset protection', 'write off', 'written off', 'stolen', 'write-off'],
   'service-plan': ['service plan', 'servicing', 'edynamix'],
   'used-warranty': ['warranty', 'car care plan', 'extended warranty'],
 }
+
+// What goes into the coach's knowledge: features, benefits and the
+// salesperson's answers only. Prices, how to pay and the Transaction
+// Manager's answers are left out on purpose: the salesperson never quotes
+// them, and the output safety check strips any figure the coach writes.
+const noMoney = (t: string) => !/£\s?\d|\d\s?%/.test(t)
 
 export const GRIMSBY_TOOLS_CORPUS: GrimsbyCorpusDocument[] = [
   ...PRODUCTS.map((p) => ({
@@ -54,19 +61,32 @@ export const GRIMSBY_TOOLS_CORPUS: GrimsbyCorpusDocument[] = [
     keywords: [...(PRODUCT_KEYWORDS[p.id] ?? [p.id]), 'product', 'products'],
     excerpt: [
       `${p.name.toUpperCase()}: ${p.whatItIs}`,
+      p.features.length
+        ? `Key features: ${p.features.filter((f) => noMoney(f.text)).map((f) => (f.check ? `${f.text} (standard terms, check with the Transaction Manager before quoting)` : f.text)).join(' ')}`
+        : '',
       `Benefits: ${p.benefits.join(' ')}`,
       `Suits: ${p.suits.join(' ')}`,
       `How to sell it: ${p.howToSell.join(' ')}`,
-      `Customer questions: ${p.faq.map((f) => `"${f.q}" → "${f.a}"`).join(' ')}`,
+      `Customer questions: ${p.faq.filter((f) => noMoney(f.a)).map((f) => `"${f.q}" → "${f.a}"`).join(' ')}`,
       `Set it up: ${p.setItUp.join(' ')}`,
       `Words to use: ${p.say.map((l) => `"${l}"`).join(' ')}`,
       p.leaveToTm,
       `Pay plan: ${p.countsOnPayPlan}`,
       `Never: ${p.never.join(' ')}`,
       PRODUCTS_INTRO,
-      'The Products page (/products) has all of them.',
-    ].join('\n'),
+      'Prices and how to pay are presented by the Transaction Manager, never by the salesperson. The Products page (/products) has all of them.',
+    ].filter(Boolean).join('\n'),
   })),
+  {
+    id: 'grimsby-product-rules',
+    title: 'How every product is sold at Grimsby',
+    keywords: ['product', 'products', 'offer', 'optional', 'cancel', 'refund', 'cooling off', 'sell the car', 'buy later', '30 days', 'who provides', 'autotrust', 'car care plan', 'insurance', 'excess', 'no claims'],
+    excerpt: [
+      'HOW EVERY PRODUCT IS SOLD: ' + PRODUCT_RULES.join(' '),
+      'QUESTIONS THAT APPLY TO EVERY INSURANCE PRODUCT: ' + INSURANCE_FAQ.filter((f) => noMoney(f.a)).map((f) => `"${f.q}" → "${f.a}"`).join(' '),
+      PRODUCTS_INTRO,
+    ].join('\n'),
+  },
   ...SALES_PROCESS.map((st) => ({
     id: `grimsby-process-${st.id}`,
     title: `Grimsby sales process: ${st.title}`,

@@ -77,10 +77,17 @@ check('no 4-square or monthly selling by salesperson', GRIMSBY_CONTEXT.includes(
 check('no out of date FSA wording', !/FSA IDD/.test(JSON.stringify(require('../../lib/content/salesProcess').SALES_PROCESS)))
 
 console.log('Products and training')
-check('alloy product found', idsFor('how do I bring up alloy wheel cover').includes('grimsby-product-alloy-tyre'))
+check('alloy product found', idsFor('how do I bring up alloy wheel cover').includes('grimsby-product-alloy'))
+check('diamondbrite found', idsFor('customer asks if diamondbrite is just a polish').includes('grimsby-product-diamondbrite'))
+check('tyre found', idsFor('customer had a puncture last month').includes('grimsby-product-tyre'))
 check('GAP product found', idsFor('customer asks what GAP insurance is').includes('grimsby-product-gap'))
-const prod = JSON.stringify(require('../../lib/content/products').PRODUCTS)
-check('no prices or cover limits in products', !/£\s?\d/.test(prod))
+const prodMod = require('../../lib/content/products')
+const saySide = JSON.stringify(prodMod.PRODUCTS.map((p: any) => ({ say: p.say, a: p.faq.map((f: any) => f.a), howToSell: p.howToSell, benefits: p.benefits })))
+check('salesperson words carry no prices or monthly figures', !/£\s?\d|a month|\d\s?%/.test(saySide))
+const corpusText = JSON.stringify(require('../../lib/knowledge/grimsbyTools').GRIMSBY_TOOLS_CORPUS.filter((d: any) => d.id.startsWith('grimsby-product')))
+check('coach product knowledge carries no prices or rates', !/£\s?\d|\d\s?%\s?apr/i.test(corpusText))
+check('guide prices are on the Products page data', JSON.stringify(prodMod.PRODUCTS).includes('£599') && JSON.stringify(prodMod.PRODUCTS).includes('£42.90'))
+check('Diamondbrite is the only product in the finance agreement', /only one product is allowed in the finance agreement: Diamondbrite/i.test(prodMod.TM_FINANCE_RULE.join(' ')))
 const tr = require('../../lib/content/training').TRAINING
 check('every training module has 3 check questions', tr.every((m: { check: unknown[] }) => m.check.length === 3))
 

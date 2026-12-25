@@ -74,3 +74,7 @@ Migration 0015. Job title (sales executive, sales manager, Transaction Manager, 
 ## Layer 10 — Sales managers see every session (25 Dec 2026)
 
 Migration 0016. Shannon's ruling: sales managers (and the Dealer Principal) see every coaching session in full; Transaction Managers see team scores and flagged sessions only, "for now". Also fixed: coaching sessions were saved with no dealership, so no manager could see any; a trigger now stamps it and old rows were backfilled. Tested: sales manager sees 2 of 2 test sessions, Transaction Manager sees 1 (the flagged one).
+
+## Layer 11 — Products from the value-added products guide v2 (25 Dec 2026)
+
+`lib/content/products.ts` now follows the guide (Todd Lepley's prices and finance rule, 14 Dec 2026; source PDF in docs/). Five guide products (Diamondbrite, Cosmetic Repair, Alloy Wheel, Tyre, GAP) plus service plan and used warranty. Prices, how to pay and the TM's figure answers sit in "Transaction Manager presents this" boxes on /products and are kept out of the coach's knowledge (Shannon's rule: the salesperson never quotes finance or a monthly payment). The guide's † items (standard AutoTrust terms) show "Check before quoting". Todd's still-to-confirm list shows at the bottom.
