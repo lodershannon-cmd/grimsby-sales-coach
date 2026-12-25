@@ -355,7 +355,7 @@ export default function SignInPage({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={state !== 'idle'}
-                  placeholder="you@dealership.co.za"
+                  placeholder="you@dmkeith.com"
                   className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent disabled:bg-gray-50"
                 />
               </div>
@@ -406,7 +406,7 @@ export default function SignInPage({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={state === 'sending'}
-                  placeholder="you@dealership.co.za"
+                  placeholder="you@dmkeith.com"
                   className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent disabled:bg-gray-50 disabled:cursor-not-allowed"
                 />
               </div>

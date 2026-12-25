@@ -99,8 +99,8 @@ const QUICK_ACTIONS = [
   {
     href: '/coach?category=finance_question',
     icon: Banknote,
-    title: 'Explain finance basics safely',
-    subtitle: 'What to say, what to route to the Transaction Manager.',
+    title: 'Hand over to the Transaction Manager',
+    subtitle: 'How to introduce the Transaction Manager when finance comes up.',
     badge: 'manager' as const,
   },
   {

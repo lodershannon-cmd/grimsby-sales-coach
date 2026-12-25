@@ -13,7 +13,7 @@
  *   dealership_name      — dealership name as typed
  *   dealership_brand     — OEM brand (Toyota, VW, etc.)
  *   dealership_city      — city/location
- *   preferred_language   — 'en' | 'zu' | 'xh'
+ *   preferred_language   — 'en' (Grimsby is English only)
  *   manager_rules        — optional escalation guidance (managers/DPs only)
  *   onboarding_complete  — set to true on success
  *
@@ -39,7 +39,7 @@ const VALID_JOB_TITLES: JobTitle[] = [
   'dealer_principal',
 ]
 
-const VALID_LANGUAGES = ['en', 'zu', 'xh']
+const VALID_LANGUAGES = ['en']
 
 export async function POST(req: NextRequest) {
   const user = await getSessionUser()
