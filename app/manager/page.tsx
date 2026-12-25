@@ -99,6 +99,10 @@ export default async function ManagerPage() {
     .eq('id', user.dealership_id)
     .single()
 
+  const accessClient = await createClient()
+  const { data: accessAdminData } = await accessClient.rpc('is_access_admin')
+  const isAccessAdmin = accessAdminData === true
+
   return (
     <div className="min-h-screen bg-brand-cream">
       <Header />
@@ -111,13 +115,21 @@ export default async function ManagerPage() {
             {(dealership?.name as string) ?? 'Your dealership'}
           </h1>
           <p className="text-sm text-gray-600 mt-2 leading-relaxed max-w-2xl">
-            Team usage and flagged sessions from the last seven days. Sessions
-            are only visible if they explicitly triggered manager attention —
-            individual coaching history stays private. Names stay anonymous
-            while sales execs fund their own seats; your team members&apos; names show
-            on the seats the dealership funds.
+            Team usage and flagged sessions from the last seven days. Any
+            coaching that touches price, finance, warranty, part-exchange,
+            delivery, a complaint or policy is flagged here. Salespeople are
+            shown by name to sales managers, Transaction Managers and the
+            Dealer Principal.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+            {isAccessAdmin && (
+              <Link
+                href="/team-access"
+                className="font-semibold text-white bg-brand-navy hover:bg-brand-navy-dark rounded-full px-3 py-1 transition-colors"
+              >
+                Team access →
+              </Link>
+            )}
             <span className="inline-flex items-center gap-0.5">
               <Link
                 href="/manager/templates"
