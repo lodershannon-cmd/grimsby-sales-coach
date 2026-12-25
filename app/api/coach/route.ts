@@ -1,3 +1,4 @@
+import { getOpenAIKey } from '@/lib/ai/openaiKey'
 import { NextRequest, NextResponse } from 'next/server'
 import { guardCoachOutput } from '@/lib/outputGuard'
 import {
@@ -224,7 +225,7 @@ export async function POST(req: NextRequest) {
   }
 
   // 4. Confirm the AI provider is configured
-  const apiKey = process.env.OPENAI_API_KEY
+  const apiKey = getOpenAIKey()
   if (!apiKey) {
     console.error('[api/coach] Missing OPENAI_API_KEY')
     return errorResponse(

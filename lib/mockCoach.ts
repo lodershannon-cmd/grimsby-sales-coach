@@ -343,7 +343,7 @@ const categoryData: Record<SituationCategory, CategoryData> = {
     ],
     whatNotToSay: [
       '"We cannot let you drive without all your details — that is the rule."',
-      '"Everyone must provide their ID number and proof of address."',
+      '"Everyone must provide their photo ID and proof of address."',
       '"If you do not want to give us your information, you cannot drive."',
       '"That is just our policy."',
       '"We need everything before we can proceed."',

@@ -5,7 +5,7 @@
  *
  * UK GDPR rules:
  *   - internal_ref stores CRM lead ID / enquiry number / stock number only
- *   - NEVER stores customer name, registration plate, VIN, ID number, phone
+ *   - NEVER stores customer name, registration plate, VIN, National Insurance number, phone
  *   - vehicle_interest stores anonymised category only (e.g. "SUV under £30k")
  *   - notes field is limited and stripped of detected PII server-side
  */
@@ -150,7 +150,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error: 'Notes contain personal information that cannot be stored.',
-          guidance: 'Use CRM lead ID or anonymised references only. Do not include customer names, phone numbers, ID numbers, or vehicle registration plates.',
+          guidance: 'Use CRM lead ID or anonymised references only. Do not include customer names, phone numbers, National Insurance numbers, or vehicle registration plates.',
           detail: safetyResult.message,
         },
         { status: 422 }

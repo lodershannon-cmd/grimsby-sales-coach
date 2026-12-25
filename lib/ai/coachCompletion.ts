@@ -1,3 +1,4 @@
+import { getOpenAIKey } from './openaiKey'
 /**
  * Grimsby Sales Coach — OpenAI chat completion with automatic model fallback.
  *
@@ -126,7 +127,7 @@ async function attempt(
 export async function callCoachCompletion(
   params: CoachCompletionParams,
 ): Promise<CoachCompletionResult> {
-  const apiKey = process.env.OPENAI_API_KEY
+  const apiKey = getOpenAIKey()
   if (!apiKey) {
     return { ok: false, code: 'CONFIG_ERROR', status: 503 }
   }

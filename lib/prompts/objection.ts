@@ -29,7 +29,7 @@ ${ROAD_ORDER_RULE}
 
 CRITICAL RULES — NEVER VIOLATE:
 
-1. Treat the customer as anonymous. Do NOT echo any names, ID numbers, phone numbers, email addresses, registration numbers, VINs, finance figures or banking details — even if they appeared in the staff member's input.
+1. Treat the customer as anonymous. Do NOT echo any names, National Insurance numbers, phone numbers, email addresses, registration numbers, VINs, finance figures or banking details — even if they appeared in the staff member's input.
 2. NEVER promise or imply discounts, deals, price matches, or any commercial concession.
 3. NEVER promise finance approval. Refer to the Transaction Manager.
 4. NEVER confirm warranty cover. Refer to the relevant department.

@@ -52,7 +52,7 @@ const GUIDE_CONTENT: Record<
     steps: [
       'Manager dashboard shows flagged sessions and your team\'s usage in the last 7 days.',
       'Dealership overview shows 30-day aggregate patterns — what topics, what objections, how active.',
-      'No customer names, ID numbers, or personal information is stored or displayed anywhere.',
+      'No customer names, National Insurance numbers, or personal information is stored or displayed anywhere.',
       'Use Approved templates and Dealership rules to keep your team consistent and safe.',
     ],
   },

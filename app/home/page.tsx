@@ -240,7 +240,7 @@ export default async function HomePage({
         <section className={isManager ? 'pt-2 pb-2' : 'pt-6 pb-2'}>
           <p className="text-xs uppercase tracking-wide text-gray-500 font-semibold">
             {user
-              ? `Howzit, ${user.display_name ?? 'there'}${dealershipLabel}`
+              ? `Welcome back, ${user.display_name ?? 'there'}${dealershipLabel}`
               : 'Welcome'}
           </p>
           <h1 className="text-2xl font-bold text-brand-navy mt-1 leading-tight">
@@ -283,7 +283,7 @@ export default async function HomePage({
           </p>
           <p className="text-xs text-gray-600 leading-relaxed">
             This platform is built so that no customer personal information can
-            enter the system. Names, ID numbers, phone numbers, registration
+            enter the system. Names, National Insurance numbers, phone numbers, registration
             numbers, VINs, finance details, and banking details are actively
             detected and blocked. Describe situations by type, not by customer.
             No customer record is ever created.

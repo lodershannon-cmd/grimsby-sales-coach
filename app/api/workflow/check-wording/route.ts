@@ -7,6 +7,7 @@
  * workflow='check_wording'.
  */
 
+import { getOpenAIKey } from '@/lib/ai/openaiKey'
 import { NextRequest, NextResponse } from 'next/server'
 import { guardCoachOutput } from '@/lib/outputGuard'
 import {
@@ -126,7 +127,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         error:
-          'Please remove identifying personal data (names, ID numbers, phone numbers, VINs, registration numbers, finance figures, bank details, addresses) before submitting. ' +
+          'Please remove identifying personal data (names, National Insurance numbers, phone numbers, VINs, registration numbers, finance figures, bank details, addresses) before submitting. ' +
           safety.message,
         code: 'SENSITIVE_DATA',
       },
@@ -134,7 +135,7 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  const apiKey = process.env.OPENAI_API_KEY
+  const apiKey = getOpenAIKey()
   if (!apiKey) {
     return NextResponse.json(
       {

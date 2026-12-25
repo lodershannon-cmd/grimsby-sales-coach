@@ -42,7 +42,7 @@ export default async function ObjectionPage() {
         <div className="mb-5 rounded-xl border border-blue-200 bg-blue-50 p-3">
           <p className="text-xs text-gray-600 leading-relaxed">
             <strong className="text-brand-navy">Customer data cannot be entered or stored.</strong>{' '}
-            Names, ID numbers, phone numbers, registration numbers, VINs, finance
+            Names, National Insurance numbers, phone numbers, registration numbers, VINs, finance
             details, and banking details are actively detected and blocked.
             Describe the objection by situation — no customer details needed.
           </p>

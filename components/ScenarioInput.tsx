@@ -5,7 +5,7 @@ import { checkForSensitiveData } from '@/lib/safetyFilters'
 import SafetyWarning from './SafetyWarning'
 
 const DATA_WARNING =
-  'Do not enter customer names, phone numbers, ID numbers, VINs, registration numbers, finance details, addresses, banking details or confidential dealership information.'
+  'Do not enter customer names, phone numbers, National Insurance numbers, VINs, registration numbers, finance details, addresses, banking details or confidential dealership information.'
 
 const MIN_CHARS = 20
 const MAX_CHARS = 800

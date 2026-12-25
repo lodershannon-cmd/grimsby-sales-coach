@@ -14,7 +14,7 @@
  * UK GDPR:
  *   - No customer PII in any report field
  *   - No raw coaching prompts included
- *   - No customer names, registration plates, VINs, ID numbers
+ *   - No customer names, registration plates, VINs, National Insurance numbers
  *   - Staff names visible to manager only (manager knows their team)
  *
  * Scheduling: pg_cron triggers this endpoint every Monday at 07:00 SAST
@@ -23,6 +23,7 @@
  * Requires: @react-pdf/renderer, resend
  */
 
+import { getOpenAIKey } from '@/lib/ai/openaiKey'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getDealershipScores, getDealershipScoreSummary } from '@/lib/scoring'
@@ -431,7 +432,7 @@ async function fetchReportData(dealershipId: string, supabase: any) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 async function generateNarrativeSummary(reportData: any): Promise<string> {
-  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! })
+  const openai = new OpenAI({ apiKey: getOpenAIKey()! })
 
   const prompt = `You are generating a weekly manager coaching summary for D. M. Keith Grimsby, a UK motor dealership.
 Write 2-3 short paragraphs (max 120 words total) summarising the week. Be direct and practical.

@@ -101,7 +101,7 @@ export default function ManagerHelpPage() {
         {/* No customer data reminder */}
         <p className="mt-4 text-xs text-gray-400 leading-relaxed">
           This is what to have ready to tell your manager — about the deal and
-          the numbers, not the customer. Keep customer names, ID numbers, phone
+          the numbers, not the customer. Keep customer names, National Insurance numbers, phone
           numbers and finance details out of it.
         </p>
 

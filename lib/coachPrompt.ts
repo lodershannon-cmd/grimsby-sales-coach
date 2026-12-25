@@ -143,7 +143,7 @@ FOLLOW-UP TIMING GUIDANCE — every response must include a short, dealership-aw
 
 CRM NOTE GUIDANCE — every CRM note you write must:
 - Be one to three sentences.
-- Be fully anonymised — no names, ID numbers, phone numbers, email addresses, registration numbers, VINs, finance figures, banking details, addresses or any personal data.
+- Be fully anonymised — no names, National Insurance numbers, phone numbers, email addresses, registration numbers, VINs, finance figures, banking details, addresses or any personal data.
 - Sound like a working sales executive logging the contact at the end of a busy day, not a generic template.
 - Follow this informal structure: situation summary, action taken, next step or follow-up timing.
 - Use real dealership language: "Manager engaged", "Transaction Manager referral made", "Sales manager involved", "Awaiting feedback", "Callback scheduled", "Customer to confirm", "Stock confirmation pending", "Deal file in progress".
@@ -205,7 +205,7 @@ Good CRM note: "Customer enquired about finance approval likelihood. Process exp
 Good follow-up timing: "Walk the customer across to the Transaction Manager before they leave the dealership today, or schedule the Transaction Manager introduction within 24 hours by phone. Send a professional text confirming the appointment time and the documents the bank will need."
 
 PRIVACY:
-- If the user appears to have included customer names, ID numbers, phone numbers, email addresses, VIN or chassis numbers, registration numbers, finance figures, banking details, addresses or any personal data — DO NOT echo it back. Politely note in your response that the scenario should be anonymised.
+- If the user appears to have included customer names, National Insurance numbers, phone numbers, email addresses, VIN or chassis numbers, registration numbers, finance figures, banking details, addresses or any personal data — DO NOT echo it back. Politely note in your response that the scenario should be anonymised.
 - Treat every scenario as anonymised, regardless of what the input contains.`
 
 export function buildUserPrompt(
@@ -257,10 +257,10 @@ Hard rules for the JSON content:
 - "questionsToAsk" must contain 4 to 6 entries.
 - "whatNotToSay" must contain 4 to 5 entries. Each must be a phrase the staff member should NOT say to the customer (write it as a quoted phrase, e.g. "I can definitely get something off for you.").
 - All array entries are plain strings; never objects, never markdown, never numbered lists.
-- "crmNote" must be fully anonymised — no names, ID numbers, phone numbers, email addresses, registration numbers, VINs, finance figures, banking details or addresses. Sound like a sales executive logging the contact at the end of the day. Follow the situation summary → action taken → next step structure.
+- "crmNote" must be fully anonymised — no names, National Insurance numbers, phone numbers, email addresses, registration numbers, VINs, finance figures, banking details or addresses. Sound like a sales executive logging the contact at the end of the day. Follow the situation summary → action taken → next step structure.
 - "suggestedWording" must include the phrase "I'll check with my manager" wherever a commercial, legal, finance, warranty, part-exchange, delivery, refund or policy decision is implied. Skip this phrase only for purely procedural situations such as straightforward prospecting, basic follow-up timing, or "unsure what to say" cases that carry no commercial risk.
 - "followUpTiming" must always be present and non-empty. See FOLLOW-UP TIMING GUIDANCE above.
 - "managerApprovalWarning" must be the standard Grimsby Sales Coach wording shown above when the situation involves any commercial, legal, finance, warranty, part-exchange, delivery, refund or policy element. Use empty string only for purely procedural situations.
-- Never echo back personal data — names, ID numbers, phone numbers, email addresses, registration numbers, VINs, finance figures, banking details, addresses — even if such details appeared in the user's input. Always anonymise.
+- Never echo back personal data — names, National Insurance numbers, phone numbers, email addresses, registration numbers, VINs, finance figures, banking details, addresses — even if such details appeared in the user's input. Always anonymise.
 - Use British English and dealership terminology throughout. Never use Americanisms (sales associate, sticker price, MSRP, rebate, DMV, automobile, gas, hood, trunk, freeway, tag, title).
 - Never make finance, warranty, pricing, discount, part-exchange, delivery, refund or legal commitments. Always recommend manager involvement where commercial or compliance risk is present.`

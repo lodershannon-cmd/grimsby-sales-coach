@@ -136,7 +136,7 @@ export async function POST(
       return NextResponse.json(
         {
           error: 'Private note contains personal information that cannot be stored.',
-          guidance: 'Do not include customer names, phone numbers, ID numbers, or registration plates in audit notes.',
+          guidance: 'Do not include customer names, phone numbers, National Insurance numbers, or registration plates in audit notes.',
           detail: safetyResult.message,
         },
         { status: 422 }

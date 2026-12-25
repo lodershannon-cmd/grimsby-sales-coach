@@ -7,6 +7,7 @@
  * workflow='sales_process'.
  */
 
+import { getOpenAIKey } from '@/lib/ai/openaiKey'
 import { NextRequest, NextResponse } from 'next/server'
 import { guardCoachOutput } from '@/lib/outputGuard'
 import {
@@ -127,7 +128,7 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const apiKey = process.env.OPENAI_API_KEY
+  const apiKey = getOpenAIKey()
   if (!apiKey) {
     return NextResponse.json(
       {
