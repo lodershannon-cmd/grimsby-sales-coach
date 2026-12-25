@@ -56,3 +56,9 @@
 - Lost sales: agreed by **the sales manager only**.
 - Deals at a loss: approved by **the Dealer Principal or Craig Carter only**.
 - The "not yet decided" wording has been removed from the coach.
+
+## Layer 7 — Output safety check (25 Dec 2026)
+
+`lib/outputGuard.ts` checks every AI answer on all nine coach routes before staff see it, and removes any sentence that gives a rate, APR or monthly payment, a price or part-exchange value, promises finance approval, confirms warranty or product cover, promises a delivery date, promises a discount or free product, agrees a refund, rejection or fault, tells a customer to stop payments, uses false urgency, or says a safety feature "will protect". It puts a plain line in its place saying why and switches the manager warning on. Lists that quote bad wording on purpose ("what not to say", "issues found") are left alone. The only pound figures allowed are the £99 refundable deposit and the £30 used 48-hour bonus. Tests: `tests/unit/outputGuard.test.ts`.
+
+Also fixed: the Grimsby context told the AI never to say "UK GDPR" (it meant POPIA), and the deal check and road-order rules told salespeople to put monthly payments in writing — they now say the Transaction Manager presents finance.

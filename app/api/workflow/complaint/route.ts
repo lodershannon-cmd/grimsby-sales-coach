@@ -8,6 +8,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { guardCoachOutput } from '@/lib/outputGuard'
 import {
   COMPLAINT_OUTCOME_LABELS,
   COMPLAINT_STATUS_LABELS,
@@ -207,6 +208,11 @@ export async function POST(req: NextRequest) {
     )
   }
 
+  // Hard safety check on what the AI wrote (FCA via ITC Compliance, Consumer Duty,
+  // DMCC Act 2024). Removes any finance figure, cover confirmation, delivery promise,
+  // money figure, discount, legal commitment or pressure line before staff see it.
+  const checked = guardCoachOutput(parsed).response
+
   // Complaints are ALWAYS flagged for manager — mandatory routing.
   let sessionId: string | null = null
   try {
@@ -220,7 +226,7 @@ export async function POST(req: NextRequest) {
           user_id: user.id,
           workflow: 'complaint',
           inputs: complaintRequest,
-          response: parsed,
+          response: checked,
           flagged_for_manager: true,
           triggers: ['complaint'],
         })
@@ -237,7 +243,7 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json<ComplaintResponse & { sessionId?: string | null }>(
-    { ...parsed, sessionId },
+    { ...checked, sessionId },
     { status: 200 }
   )
 }

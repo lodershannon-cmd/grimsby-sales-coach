@@ -604,7 +604,7 @@ export const DEAL_CHECK_STEP_QUESTIONS: Record<DealCheckStep, string> = {
   decision_maker: 'Did you find out who else is in the decision (e.g. a partner)?',
   walk_around:    'Did you build the walk-around on the 2-3 things that matter most to them, told as benefits — not a full feature dump?',
   test_drive:     'Did you get them behind the wheel?',
-  proposal:       'Did you put it in writing — monthly payment and options — not a number off the top of your head?',
+  proposal:       'Did you agree the price and part-exchange with your sales manager and hand the customer to the Transaction Manager for finance — with no monthly figure from you?',
   objection:      'When they hesitated, did you find the real reason and work it — instead of accepting "I\'ll think about it" and letting them walk?',
   closing:        'Did you actually ask for the business / try a trial close?',
   next_step:      'Did you agree a specific follow-up time and log it — or let them leave with "come back to me"?',

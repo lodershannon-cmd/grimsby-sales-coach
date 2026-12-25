@@ -9,6 +9,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { guardCoachOutput } from '@/lib/outputGuard'
 import {
   OBJECTION_STAGE_LABELS,
   OBJECTION_TYPE_LABELS,
@@ -208,20 +209,25 @@ export async function POST(req: NextRequest) {
     )
   }
 
+  // Hard safety check on what the AI wrote (FCA via ITC Compliance, Consumer Duty,
+  // DMCC Act 2024). Removes any finance figure, cover confirmation, delivery promise,
+  // money figure, discount, legal commitment or pressure line before staff see it.
+  const checked = guardCoachOutput(parsed).response
+
   let sessionId: string | null = null
   try {
     const {
       data: { user },
     } = await supabase.auth.getUser()
     if (user) {
-      const flagged = parsed.managerApprovalWarning.trim().length > 0
+      const flagged = checked.managerApprovalWarning.trim().length > 0
       const { data: insertResult, error: insertError } = await supabase
         .from('coaching_sessions')
         .insert({
           user_id: user.id,
           workflow: 'objection',
           inputs: objectionRequest,
-          response: parsed,
+          response: checked,
           flagged_for_manager: flagged,
           triggers: flagged ? ['policy'] : [],
         })
@@ -238,7 +244,7 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json<ObjectionResponse & { sessionId?: string | null }>(
-    { ...parsed, sessionId },
+    { ...checked, sessionId },
     { status: 200 }
   )
 }

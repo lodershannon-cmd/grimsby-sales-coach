@@ -8,6 +8,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { guardCoachOutput } from '@/lib/outputGuard'
 import {
   ROLE_LABELS,
   SALES_STAGE_LABELS,
@@ -189,6 +190,11 @@ export async function POST(req: NextRequest) {
     )
   }
 
+  // Hard safety check on what the AI wrote (FCA via ITC Compliance, Consumer Duty,
+  // DMCC Act 2024). Removes any finance figure, cover confirmation, delivery promise,
+  // money figure, discount, legal commitment or pressure line before staff see it.
+  const checked = guardCoachOutput(parsed).response
+
   let sessionId: string | null = null
   try {
     const {
@@ -197,14 +203,14 @@ export async function POST(req: NextRequest) {
     if (user) {
       const flagged =
         FLAGGED_STAGES.includes(spRequest.stage) ||
-        parsed.managerApprovalWarning.trim().length > 0
+        checked.managerApprovalWarning.trim().length > 0
       const { data: insertResult, error: insertError } = await supabase
         .from('coaching_sessions')
         .insert({
           user_id: user.id,
           workflow: 'sales_process',
           inputs: spRequest,
-          response: parsed,
+          response: checked,
           flagged_for_manager: flagged,
           triggers: flagged ? ['policy'] : [],
         })
@@ -221,7 +227,7 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json<SalesProcessResponse & { sessionId?: string | null }>(
-    { ...parsed, sessionId },
+    { ...checked, sessionId },
     { status: 200 }
   )
 }

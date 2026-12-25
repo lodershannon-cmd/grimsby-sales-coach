@@ -17,6 +17,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { guardCoachOutput } from '@/lib/outputGuard'
 import {
   ROLE_LABELS,
   HABIT_AREA_LABELS,
@@ -274,6 +275,11 @@ export async function POST(req: NextRequest) {
     )
   }
 
+  // Hard safety check on what the AI wrote (FCA via ITC Compliance, Consumer Duty,
+  // DMCC Act 2024). Removes any finance figure, cover confirmation, delivery promise,
+  // money figure, discount, legal commitment or pressure line before staff see it.
+  const checked = guardCoachOutput(parsed).response
+
   // Persist — best-effort, never blocks the response. Stores categorised
   // answers + diagnosis only. The free-text notes are NOT stored.
   let sessionId: string | null = null
@@ -283,7 +289,7 @@ export async function POST(req: NextRequest) {
     } = await supabase.auth.getUser()
 
     if (user) {
-      const flagged = parsed.managerApprovalWarning.trim().length > 0
+      const flagged = checked.managerApprovalWarning.trim().length > 0
 
       const { data: profile } = await supabase
         .from('profiles')
@@ -299,7 +305,7 @@ export async function POST(req: NextRequest) {
           user_id: user.id,
           workflow: 'deal_check',
           inputs: { role, answers, priceGap, managerInvolved },
-          response: parsed,
+          response: checked,
           flagged_for_manager: flagged,
           triggers: flagged ? ['policy'] : [],
         })
@@ -316,11 +322,11 @@ export async function POST(req: NextRequest) {
         lead_save_record_id: dcRequest.leadSaveRecordId ?? null,
         user_id: user.id,
         dealership_id: dealershipId,
-        primary_leak: parsed.primaryLeak ?? null,
-        biggest_leaks: parsed.biggestLeaks,
-        what_probably_happened: parsed.whatProbablyHappened,
-        save_action: parsed.saveThisDeal,
-        build_skill_area: parsed.buildThisSkill?.habitArea ?? null,
+        primary_leak: checked.primaryLeak ?? null,
+        biggest_leaks: checked.biggestLeaks,
+        what_probably_happened: checked.whatProbablyHappened,
+        save_action: checked.saveThisDeal,
+        build_skill_area: checked.buildThisSkill?.habitArea ?? null,
       }
       for (const step of STEP_KEYS) {
         diagnosticRow[STEP_COLUMN[step]] = answers[step] ?? null
@@ -337,7 +343,7 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json<DealCheckResponse & { sessionId?: string | null }>(
-    { ...parsed, sessionId },
+    { ...checked, sessionId },
     { status: 200 }
   )
 }

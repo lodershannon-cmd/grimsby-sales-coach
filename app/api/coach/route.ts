@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { guardCoachOutput } from '@/lib/outputGuard'
 import {
   SYSTEM_PROMPT,
   JSON_RESPONSE_INSTRUCTIONS,
@@ -291,6 +292,11 @@ export async function POST(req: NextRequest) {
     )
   }
 
+  // Hard safety check on what the AI wrote (FCA via ITC Compliance, Consumer Duty,
+  // DMCC Act 2024). Removes any finance figure, cover confirmation, delivery promise,
+  // money figure, discount, legal commitment or pressure line before staff see it.
+  const checked = guardCoachOutput(parsed).response
+
   // 8. Persist the coaching session if the user is signed in.
   //    Persistence is best-effort — a DB failure must NOT block the response.
   //    Anon users get the response normally; nothing is stored for them.
@@ -312,7 +318,7 @@ export async function POST(req: NextRequest) {
             category,
             scenario: trimmedScenario,
           },
-          response: parsed,
+          response: checked,
           flagged_for_manager: flagged,
           triggers: flagged ? ['policy'] : [],
         })
@@ -332,7 +338,7 @@ export async function POST(req: NextRequest) {
   // 9. Return the validated 9-part response, plus the session ID when
   //    persistence succeeded so the client can wire "Save reply".
   return NextResponse.json<CoachResponse & { sessionId?: string | null }>(
-    { ...parsed, sessionId },
+    { ...checked, sessionId },
     { status: 200 }
   )
 }

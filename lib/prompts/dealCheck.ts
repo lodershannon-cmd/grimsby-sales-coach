@@ -67,7 +67,7 @@ STAGE MEANING (for reading the answers) — and the plain words to use when you 
 - decision_maker: found out who else has a say — a partner, a spouse, the boss.
 - walk_around: walked them round the car and showed why it's right for THEM — not a list of every feature.
 - test_drive: got them behind the wheel — once they've driven it, they want it.
-- proposal: put the numbers in front of them in writing — monthly payment and a couple of options, not a figure off the top of the head.
+- proposal: the salesperson agrees the car price and part-exchange with the sales manager, then hands the customer to the Transaction Manager, who presents finance, monthly payments and products. The salesperson never presents a monthly payment, a rate or a "4-square".
 - objection: found the real reason they were holding back and dealt with it, instead of accepting "I'll think about it".
 - closing: actually asked for the business — "what do we need to do to make the deal happen today?" — and traded any concession only for commitment ("if I, will you?"), rather than letting the customer walk.
 - next_step: locked a firm time to follow up, not a vague "come back to me".`

@@ -8,6 +8,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { guardCoachOutput } from '@/lib/outputGuard'
 import {
   CheckVerdict,
   CheckWordingRequest,
@@ -197,6 +198,11 @@ export async function POST(req: NextRequest) {
     )
   }
 
+  // Hard safety check on what the AI wrote (FCA via ITC Compliance, Consumer Duty,
+  // DMCC Act 2024). Removes any finance figure, cover confirmation, delivery promise,
+  // money figure, discount, legal commitment or pressure line before staff see it.
+  const checked = guardCoachOutput(parsed).response
+
   let sessionId: string | null = null
   try {
     const {
@@ -204,15 +210,15 @@ export async function POST(req: NextRequest) {
     } = await supabase.auth.getUser()
     if (user) {
       const flagged =
-        parsed.verdict !== 'safe' ||
-        parsed.managerApprovalWarning.trim().length > 0
+        checked.verdict !== 'safe' ||
+        checked.managerApprovalWarning.trim().length > 0
       const { data: insertResult, error: insertError } = await supabase
         .from('coaching_sessions')
         .insert({
           user_id: user.id,
           workflow: 'check_wording',
           inputs: cwRequest,
-          response: parsed,
+          response: checked,
           flagged_for_manager: flagged,
           triggers: flagged ? ['policy'] : [],
         })
@@ -229,7 +235,7 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json<CheckWordingResponse & { sessionId?: string | null }>(
-    { ...parsed, sessionId },
+    { ...checked, sessionId },
     { status: 200 }
   )
 }

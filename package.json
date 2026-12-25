@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:unit": "npx tsx tests/unit/safetyFilters.test.ts && npx tsx tests/unit/coachCompletion.test.ts",
+    "test:unit": "npx tsx tests/unit/safetyFilters.test.ts && npx tsx tests/unit/coachCompletion.test.ts && npx tsx tests/unit/outputGuard.test.ts && npx tsx tests/unit/grimsbyKnowledge.test.ts",
     "test:e2e": "npx playwright test",
     "test:e2e:prod": "BASE_URL=$PROD_URL npx playwright test",
     "test:e2e:report": "npx playwright show-report"
