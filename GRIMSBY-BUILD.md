@@ -70,3 +70,7 @@ Shannon's ruling: he controls who gets in, not group IT. Table `public.staff_acc
 ## Layer 9 — Job titles from Team access, Transaction Manager role (25 Dec 2026)
 
 Migration 0015. Job title (sales executive, sales manager, Transaction Manager, Dealer Principal) is set by Shannon on the Team access page. Trigger `profiles_apply_access` forces role, job title, dealership (D. M. Keith Grimsby) and dealer-funded seat on every profile write, so nobody can make themselves a manager — this closed a real hole where onboarding and the self-update policy let any user pick "Sales Manager". Sales managers and Transaction Managers get the manager view and see salespeople by name. Onboarding is now one screen: first name and brand. Aftersales "coming soon" roles removed. Header duplicate links removed (the bottom tab bar covers them), which fixes the laptop overlap.
+
+## Layer 10 — Sales managers see every session (25 Dec 2026)
+
+Migration 0016. Shannon's ruling: sales managers (and the Dealer Principal) see every coaching session in full; Transaction Managers see team scores and flagged sessions only, "for now". Also fixed: coaching sessions were saved with no dealership, so no manager could see any; a trigger now stamps it and old rows were backfilled. Tested: sales manager sees 2 of 2 test sessions, Transaction Manager sees 1 (the flagged one).
