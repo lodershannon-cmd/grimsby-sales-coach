@@ -72,7 +72,7 @@ export default function Header({ showBack = false, onBack, backHref, backLabel =
 
   return (
     <header className="bg-brand-navy text-white sticky top-0 z-10 shadow-md">
-      <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         {/* Left: brand + optional back */}
         <div className="flex items-center gap-3 min-w-0">
           {backHref && (
@@ -128,27 +128,6 @@ export default function Header({ showBack = false, onBack, backHref, backLabel =
           ) : email ? (
             <>
               <NotificationBell />
-              <Link
-                href="/process"
-                className="text-xs text-blue-200 hover:text-white font-medium px-1.5 py-1"
-                title="Sales process"
-              >
-                Process
-              </Link>
-              <Link
-                href="/scripts"
-                className="text-xs text-blue-200 hover:text-white font-medium px-1.5 py-1"
-                title="Call scripts"
-              >
-                Scripts
-              </Link>
-              <Link
-                href="/help"
-                className="text-xs text-blue-200 hover:text-white font-medium px-1.5 py-1"
-                title="Which system for what"
-              >
-                Help
-              </Link>
               {isManager && (
                 <Link
                   href="/manager"

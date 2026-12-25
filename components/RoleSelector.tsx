@@ -6,15 +6,6 @@ const ACTIVE_ROLES: UserRole[] = [
   'sales_manager',
 ]
 
-const COMING_SOON_ROLES = [
-  'Service Adviser',
-  'Parts Adviser',
-  'Aftersales Manager',
-  'Reception',
-  'Workshop Controller',
-  'Technician',
-]
-
 const ROLE_ICONS: Record<UserRole, string> = {
   beginner_sales_executive: '🌱',
   experienced_sales_executive: '⭐',
@@ -86,22 +77,6 @@ export default function RoleSelector({ selected, onChange }: RoleSelectorProps) 
         })}
       </div>
 
-      {/* Coming soon roles */}
-      <div>
-        <p className="text-xs text-gray-400 font-medium mb-2 uppercase tracking-wide">
-          Coming soon
-        </p>
-        <div className="grid grid-cols-2 gap-1.5">
-          {COMING_SOON_ROLES.map((role) => (
-            <div
-              key={role}
-              className="text-center rounded-md border border-dashed border-gray-200 px-2 py-2 text-xs text-gray-400 bg-gray-50 select-none"
-            >
-              {role}
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   )
 }

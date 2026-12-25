@@ -61,7 +61,9 @@ export default async function HomeManagerBanner({
       ? 'Dealer Principal'
       : jobTitle === 'sales_manager'
         ? 'Sales Manager'
-        : 'Manager'
+        : jobTitle === 'transaction_manager'
+          ? 'Transaction Manager'
+          : 'Manager'
 
   return (
     <section className="mb-5 bg-brand-navy rounded-xl overflow-hidden">

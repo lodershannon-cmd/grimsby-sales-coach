@@ -8,13 +8,11 @@
  *
  * Fields written:
  *   display_name         — first/preferred name
- *   role                 — 'staff' | 'manager' (derived from job_title)
- *   job_title            — 'sales_executive' | 'sales_manager' | 'dealer_principal'
- *   dealership_name      — dealership name as typed
- *   dealership_brand     — OEM brand (Toyota, VW, etc.)
- *   dealership_city      — city/location
+ *   dealership_name      — always D. M. Keith Grimsby
+ *   dealership_brand     — Skoda, SEAT, CUPRA, Honda, BYD or a combination
+ *   dealership_city      — always Grimsby
+ *   (role and job_title come from the Team access list, never from the user)
  *   preferred_language   — 'en' (Grimsby is English only)
- *   manager_rules        — optional escalation guidance (managers/DPs only)
  *   onboarding_complete  — set to true on success
  *
  * Privacy: no customer PII flows through this route. All fields are about the
@@ -25,21 +23,16 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getSessionUser } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/server'
 
-type JobTitle = 'sales_executive' | 'sales_manager' | 'dealer_principal'
-
-const JOB_TITLE_TO_ROLE: Record<JobTitle, 'staff' | 'manager'> = {
-  sales_executive: 'staff',
-  sales_manager: 'manager',
-  dealer_principal: 'manager',
-}
-
-const VALID_JOB_TITLES: JobTitle[] = [
-  'sales_executive',
-  'sales_manager',
-  'dealer_principal',
+const VALID_BRANDS = [
+  'Skoda',
+  'SEAT',
+  'CUPRA',
+  'SEAT and CUPRA',
+  'Honda',
+  'BYD',
+  'Honda and BYD',
+  'All brands',
 ]
-
-const VALID_LANGUAGES = ['en']
 
 export async function POST(req: NextRequest) {
   const user = await getSessionUser()
@@ -51,80 +44,35 @@ export async function POST(req: NextRequest) {
   try {
     body = await req.json()
   } catch {
-    return NextResponse.json(
-      { error: 'Invalid request body.' },
-      { status: 400 }
-    )
+    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 })
   }
 
-  const {
-    display_name,
-    job_title,
-    dealership_name,
-    dealership_brand,
-    dealership_city,
-    preferred_language,
-    manager_rules,
-  } = (body as Record<string, unknown>) ?? {}
-
-  // ── Validation ──────────────────────────────────────────────────────────────
+  const { display_name, dealership_brand } = (body as Record<string, unknown>) ?? {}
 
   if (typeof display_name !== 'string' || display_name.trim().length === 0) {
-    return NextResponse.json(
-      { error: 'display_name is required.' },
-      { status: 400 }
-    )
+    return NextResponse.json({ error: 'Please enter your first name.' }, { status: 400 })
+  }
+  if (typeof dealership_brand !== 'string' || !VALID_BRANDS.includes(dealership_brand)) {
+    return NextResponse.json({ error: 'Please choose your brand.' }, { status: 400 })
   }
 
-  if (!VALID_JOB_TITLES.includes(job_title as JobTitle)) {
-    return NextResponse.json(
-      { error: 'Invalid job_title.' },
-      { status: 400 }
-    )
-  }
-
-  if (typeof dealership_name !== 'string' || dealership_name.trim().length === 0) {
-    return NextResponse.json(
-      { error: 'dealership_name is required.' },
-      { status: 400 }
-    )
-  }
-
-  const lang =
-    typeof preferred_language === 'string' &&
-    VALID_LANGUAGES.includes(preferred_language)
-      ? preferred_language
-      : 'en'
-
-  const role = JOB_TITLE_TO_ROLE[job_title as JobTitle]
-
-  // ── Write to DB ──────────────────────────────────────────────────────────────
-
+  // Role, job title and dealership are NOT taken from the user. A database
+  // trigger (profiles_apply_access) sets them from the Dealer Principal's
+  // Team access list on every write, so nobody can make themselves a manager.
   const supabase = await createClient()
-
-  const { error: dbError } = await supabase
+  const { data, error: dbError } = await supabase
     .from('profiles')
     .update({
       display_name: display_name.trim().slice(0, 60),
-      role,
-      job_title,
-      dealership_name: dealership_name.trim().slice(0, 120),
-      dealership_brand:
-        typeof dealership_brand === 'string'
-          ? dealership_brand.trim().slice(0, 60)
-          : null,
-      dealership_city:
-        typeof dealership_city === 'string'
-          ? dealership_city.trim().slice(0, 60)
-          : null,
-      preferred_language: lang,
-      manager_rules:
-        typeof manager_rules === 'string' && manager_rules.trim().length > 0
-          ? manager_rules.trim().slice(0, 1000)
-          : null,
+      dealership_name: 'D. M. Keith Grimsby',
+      dealership_brand,
+      dealership_city: 'Grimsby',
+      preferred_language: 'en',
       onboarding_complete: true,
     })
     .eq('id', user.id)
+    .select('role, job_title')
+    .single()
 
   if (dbError) {
     console.error('[api/onboard] POST failed', dbError)
@@ -134,5 +82,5 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  return NextResponse.json({ ok: true, role })
+  return NextResponse.json({ ok: true, role: data?.role, job_title: data?.job_title })
 }

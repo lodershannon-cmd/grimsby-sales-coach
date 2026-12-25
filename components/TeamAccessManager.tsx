@@ -13,8 +13,24 @@ import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { AlertTriangle, CheckCircle2, UserPlus } from 'lucide-react'
 
+type JobTitle = 'sales_executive' | 'sales_manager' | 'transaction_manager' | 'dealer_principal'
+
+const JOB_TITLES: Array<{ value: JobTitle; label: string }> = [
+  { value: 'sales_executive', label: 'Sales executive' },
+  { value: 'sales_manager', label: 'Sales manager' },
+  { value: 'transaction_manager', label: 'Transaction Manager' },
+]
+
+const JOB_LABEL: Record<JobTitle, string> = {
+  sales_executive: 'Sales executive',
+  sales_manager: 'Sales manager',
+  transaction_manager: 'Transaction Manager',
+  dealer_principal: 'Dealer Principal',
+}
+
 interface Row {
   email: string
+  job_title: JobTitle
   label: string | null
   active: boolean
   is_admin: boolean
@@ -27,6 +43,7 @@ export default function TeamAccessManager({ myEmail }: { myEmail: string }) {
   const [loading, setLoading] = useState(true)
   const [email, setEmail] = useState('')
   const [label, setLabel] = useState('')
+  const [jobTitle, setJobTitle] = useState<JobTitle>('sales_executive')
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -34,7 +51,7 @@ export default function TeamAccessManager({ myEmail }: { myEmail: string }) {
   async function load() {
     const { data, error: err } = await supabase
       .from('staff_access')
-      .select('email, label, active, is_admin, updated_at')
+      .select('email, job_title, label, active, is_admin, updated_at')
       .order('is_admin', { ascending: false })
       .order('active', { ascending: false })
       .order('email')
@@ -60,7 +77,7 @@ export default function TeamAccessManager({ myEmail }: { myEmail: string }) {
     setBusy('add')
     const { error: err } = await supabase
       .from('staff_access')
-      .upsert({ email: clean, label: label.trim() || null, active: true }, { onConflict: 'email' })
+      .upsert({ email: clean, label: label.trim() || null, job_title: jobTitle, active: true }, { onConflict: 'email' })
     setBusy(null)
     if (err) {
       setError('Could not add that person. Please try again.')
@@ -68,7 +85,8 @@ export default function TeamAccessManager({ myEmail }: { myEmail: string }) {
     }
     setEmail('')
     setLabel('')
-    setNotice(`${clean} is switched on. They can now sign in with that email.`)
+    setJobTitle('sales_executive')
+    setNotice(`${clean} is switched on as ${JOB_LABEL[jobTitle]}. They can now sign in with that email.`)
     void load()
   }
 
@@ -86,6 +104,23 @@ export default function TeamAccessManager({ myEmail }: { myEmail: string }) {
       return
     }
     setNotice(active ? `${row.email} is switched on.` : `${row.email} is switched off and locked out.`)
+    void load()
+  }
+
+  async function setJob(row: Row, value: JobTitle) {
+    setError(null)
+    setNotice(null)
+    setBusy(row.email)
+    const { error: err } = await supabase
+      .from('staff_access')
+      .update({ job_title: value })
+      .eq('email', row.email)
+    setBusy(null)
+    if (err) {
+      setError('Could not change the job title. Please try again.')
+      return
+    }
+    setNotice(`${row.email} is now ${JOB_LABEL[value]}.`)
     void load()
   }
 
@@ -137,6 +172,26 @@ export default function TeamAccessManager({ myEmail }: { myEmail: string }) {
             className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm"
           />
         </div>
+        <div>
+          <label htmlFor="ta_job" className="block text-xs font-semibold text-gray-700 mb-1">
+            Job title
+          </label>
+          <select
+            id="ta_job"
+            value={jobTitle}
+            onChange={(e) => setJobTitle(e.target.value as JobTitle)}
+            className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm bg-white"
+          >
+            {JOB_TITLES.map((j) => (
+              <option key={j.value} value={j.value}>
+                {j.label}
+              </option>
+            ))}
+          </select>
+          <p className="text-[11px] text-gray-500 mt-1">
+            Sales managers and Transaction Managers can see every salesperson&apos;s activity and measurements.
+          </p>
+        </div>
         <button
           type="submit"
           disabled={busy === 'add'}
@@ -174,7 +229,9 @@ export default function TeamAccessManager({ myEmail }: { myEmail: string }) {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-900 truncate">{row.email}</p>
                   <p className="text-xs text-gray-500 truncate">
-                    {row.label ?? (row.is_admin ? 'Dealer Principal' : 'No name added')}
+                    {row.label ?? 'No name added'}
+                    {' · '}
+                    {JOB_LABEL[row.job_title] ?? 'Sales executive'}
                     {' · '}
                     <span className={row.active ? 'text-green-700 font-semibold' : 'text-gray-500 font-semibold'}>
                       {row.active ? 'On' : 'Off'}
@@ -184,7 +241,20 @@ export default function TeamAccessManager({ myEmail }: { myEmail: string }) {
                 {isMe || row.is_admin ? (
                   <span className="text-xs text-gray-400">Always on</span>
                 ) : (
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap justify-end">
+                    <select
+                      aria-label={`Job title for ${row.email}`}
+                      value={row.job_title}
+                      disabled={busy === row.email}
+                      onChange={(e) => setJob(row, e.target.value as JobTitle)}
+                      className="rounded-xl border border-gray-300 px-2 py-2 text-xs bg-white disabled:opacity-40"
+                    >
+                      {JOB_TITLES.map((j) => (
+                        <option key={j.value} value={j.value}>
+                          {j.label}
+                        </option>
+                      ))}
+                    </select>
                     <button
                       type="button"
                       disabled={busy === row.email}

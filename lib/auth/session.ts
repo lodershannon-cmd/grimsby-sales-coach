@@ -19,7 +19,7 @@ export type SessionUser = {
   dealership_id: string | null
   seat_status: 'free' | 'active' | 'cancelled' | 'paused'
   /** Populated by migration 0005_onboarding.sql */
-  job_title: 'sales_executive' | 'sales_manager' | 'dealer_principal' | null
+  job_title: 'sales_executive' | 'sales_manager' | 'transaction_manager' | 'dealer_principal' | null
   dealership_name: string | null
   dealership_brand: string | null
   dealership_city: string | null
